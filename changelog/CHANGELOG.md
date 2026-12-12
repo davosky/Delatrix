@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-12 — CI: `actions/cache` aggiornata
+
+### Modificato
+- `.github/workflows/ci.yml`: `actions/cache@v4` → `actions/cache@v6`.
+  Motivo: la v4 gira su Node.js 20, deprecato sui runner GitHub (warning nel job `lint`); la v6 usa Node.js 24.
+
 ## 2026-12-12 — Autenticazione, gestione utenti e pagina di benvenuto
 
 ### Aggiunto
