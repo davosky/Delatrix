@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-12 — CI: `actions/checkout` aggiornata
+
+### Modificato
+- `.github/workflows/ci.yml`: `actions/checkout@v6` → `actions/checkout@v7` (PR Dependabot #1).
+  Motivo: aggiornamento di manutenzione proposto da Dependabot; CI verde su tutti i job.
+
 ## 2026-12-12 — Sicurezza: `image_processing` aggiornata
 
 ### Modificato
