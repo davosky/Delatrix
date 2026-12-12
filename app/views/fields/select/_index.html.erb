@@ -1,0 +1,2 @@
+<%# Show the option label (e.g. translated enum) instead of the raw stored value. %>
+<%= field.selectable_options.find { |option| Array(option).last.to_s == field.data.to_s }&.then { |option| Array(option).first } || field.data %>

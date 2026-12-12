@@ -1,0 +1,20 @@
+<nav class="navbar bg-base-100 shadow-sm px-5">
+  <div class="flex-1">
+    <%= link_to root_path, class: "btn btn-ghost text-xl text-primary" do %>
+      <%= image_tag("navbar/navbar-logo.svg", class: "img-fluid", alt: t("logo_alt")) %>
+    <% end %>
+  </div>
+  <div class="flex flex-none items-center gap-2">
+    <% if policy(User).index? %>
+      <%= link_to admin_root_path, class: "btn btn-ghost btn-sm" do %>
+        <i class="fa-solid fa-user-shield" aria-hidden="true"></i> <%= t("navbar.admin") %>
+      <% end %>
+    <% end %>
+    <span class="text-sm opacity-70">
+      <i class="fa-solid fa-circle-user" aria-hidden="true"></i> <%= current_user.full_name %>
+    </span>
+    <%= button_to destroy_user_session_path, method: :delete, class: "btn btn-ghost btn-sm" do %>
+      <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> <%= t("navbar.sign_out") %>
+    <% end %>
+  </div>
+</nav>

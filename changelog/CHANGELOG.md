@@ -1,0 +1,242 @@
+# CHANGELOG
+
+## 2026-12-12 — Autenticazione, gestione utenti e pagina di benvenuto
+
+### Aggiunto
+- **Gemme**: `devise`, `devise-i18n`, `rails-i18n`, `pundit`, `pagy`; in dev/test `dotenv-rails`, `rspec-rails`, `factory_bot_rails`, `faker`; in test `capybara`.
+  Motivo: stack previsto da CLAUDE.md; `dotenv-rails` carica le credenziali DB da `.env`.
+- **Modello `User`** (`app/models/user.rb`, migration `db/migrate/20261212130513_devise_create_users.rb`):
+  campi `username`, `first_name`, `last_name`, `region`, `province`, `role`, `email` (facoltativa).
+  - Un solo campo `role` (`admin` / `regular`) al posto dei due booleani `admin`/`regular` richiesti in DELATRIX.md,
+    per evitare stati incoerenti (entrambi veri o entrambi falsi). Decisione confermata dall'utente.
+  - Login tramite `username` (case-insensitive, indice unico su `lower(username)`).
+  - Moduli Devise: `database_authenticatable`, `rememberable`, `lockable`. Niente `registerable` (nessuna registrazione
+    autonoma) né `recoverable` (l'email è facoltativa: la password la reimposta l'amministratore).
+- **Devise** (`config/initializers/devise.rb`): chiave di autenticazione `username`, password minima 12 caratteri,
+  `paranoid` attivo, blocco dell'account dopo 5 tentativi falliti per 30 minuti (protezione da brute force).
+- **Autorizzazione Pundit**: `app/policies/application_policy.rb` (tutto negato di default) e `app/policies/user_policy.rb`
+  (solo gli amministratori gestiscono gli utenti; un amministratore non può eliminare se stesso).
+- **Gestione utenti** solo per amministratori: `UsersController` (index paginato con Pagy, new, create, edit, update, destroy)
+  e view in `app/views/users/`. Lasciando vuota la password in modifica, quella esistente non cambia.
+- **Pagina di benvenuto**: `WelcomeController#index`, impostata come `root`, visibile solo dopo l'accesso.
+- **Layout**: barra di navigazione (`layouts/_navbar`) e messaggi flash (`layouts/_flash`); stile della paginazione Pagy
+  in `app/assets/tailwind/application.css`.
+- **Lingua e fuso orario**: italiano come lingua predefinita, fuso `Rome` (`config/application.rb`); testi in `config/locales/it.yml`.
+- **Seeds** (`db/seeds.rb`): amministratore fittizio `utente` / `pAssword1234567` (credenziali pubblicabili, solo per test/demo).
+- **Test RSpec**: modello, policy, request (`users`) e system (login). Abilitati `spec/support` e
+  `infer_spec_type_from_file_location!` in `spec/rails_helper.rb`.
+
+### Modificato
+- `config/routes.rb`: `devise_for :users, skip: :registrations`, `resources :users, except: :show`, `root "welcome#index"`.
+- `ApplicationController`: `authenticate_user!` su tutte le pagine, Pundit con redirect su accesso negato, Pagy.
+
+### Rimosso
+- View Devise generate ma inutili (confirmations, passwords, registrations, unlocks, mailer, `_links`), perché quei moduli non sono attivi.
+
+### Note
+- Database: `config/database.yml` punta a `comare_development` / `comare_test` (già esistenti e vuoti); nomi lasciati invariati.
+
+## 2026-12-12 — Aggiornamento Ruby 4.0.1 → 4.0.10
+
+### Modificato
+- `.ruby-version` e `Dockerfile` (`ARG RUBY_VERSION`): Ruby da 4.0.1 a 4.0.10.
+  Motivo: Brakeman segnalava una vulnerabilità critica di esecuzione di codice remoto in Ruby 4.0.1 (CVE-2026-132825).
+  Gemme reinstallate con `bundle install`; test, RuboCop e Brakeman puliti.
+
+## 2026-12-12 — Tema scuro e integrazione daisyUI
+
+### Aggiunto
+- `app/assets/tailwind/daisyui.mjs`: bundle autonomo di daisyUI 5.8.3, letto direttamente dalla CLI standalone di
+  Tailwind (`tailwindcss-ruby`). **Nessuna dipendenza da Node/npm.**
+  Per aggiornarlo: riscaricare `https://github.com/saadeghi/daisyui/releases/latest/download/daisyui.mjs`.
+
+### Modificato
+- `app/assets/tailwind/application.css`: `@plugin "./daisyui.mjs"` con tema `dark` come predefinito; navigazione Pagy
+  resa con i componenti `join`/`btn` di daisyUI.
+- `app/views/layouts/application.html.erb`: `data-theme="dark"`, sfondo `bg-base-200`.
+- View (navbar, flash, login Devise, benvenuto, elenco e form utenti): sostituiti i colori Tailwind fissi
+  (gray/blue/red/green) con i componenti e i colori semantici di daisyUI (`navbar`, `card`, `btn`, `input`, `select`,
+  `fieldset`, `table`, `badge`, `alert`).
+  Motivo: tema scuro coerente e stile centralizzato nel tema daisyUI invece che sparso nelle classi.
+
+## 2026-12-12 — Pulizia della pagina di login
+
+### Modificato
+- `app/views/layouts/application.html.erb`:
+  - i messaggi flash non vengono mostrati sulle pagine Devise (`unless devise_controller?`), compresi quelli di errore,
+    su richiesta dell'utente;
+  - `<main>` usa `py-12` invece di `mt-12`: il margine superiore usciva dal `<body>` e lasciava in cima una fascia
+    con lo sfondo di base della pagina, di colore diverso dal resto.
+
+## 2026-12-12 — Gestione utenti spostata su Administrate
+
+### Aggiunto
+- Gemma `administrate` (1.0.0). Pannello su `/admin` con la dashboard `app/dashboards/user_dashboard.rb`:
+  elenco, dettaglio, creazione, modifica ed eliminazione degli utenti. Nel form la password si gestisce con i campi
+  `password` / `password_confirmation`, e si può lasciare vuota in modifica. `encrypted_password` e `remember_created_at`
+  sono esclusi da form e pagine: il generatore li aveva inclusi, ma esporre l'hash della password non è sicuro.
+- `app/controllers/admin/application_controller.rb`: `authenticate_user!` + accesso solo per `admin`, autorizzazione
+  tramite `Administrate::Punditize`, che riusa `UserPolicy` (in più `show?`). Un amministratore non può eliminare se stesso.
+- Barra di navigazione: link "Amministrazione" verso `/admin`, visibile solo agli amministratori.
+- `spec/requests/admin/users_spec.rb`.
+
+### Rimosso
+- `UsersController`, le view `app/views/users/`, le route `resources :users`, i testi `users.*` in `it.yml` e
+  `spec/requests/users_spec.rb`, sostituiti da Administrate.
+- Gemma `pagy`, il suo uso in `ApplicationController` e gli stili in `application.css`: serviva solo all'elenco utenti
+  rimosso (Administrate usa Kaminari).
+
+## 2026-12-12 — Login centrato
+
+### Modificato
+- `app/views/devise/sessions/new.html.erb`: card di accesso centrata in orizzontale e in verticale, con un contenitore
+  flex alto quanto la finestra meno il padding di `<main>` (`min-h-[calc(100vh-6rem)]`).
+
+## 2026-12-12 — Chiusura automatica dei messaggi flash
+
+### Aggiunto
+- `app/javascript/controllers/auto_dismiss_controller.js` (Stimulus): dopo 1,5 s (valore `delay` configurabile) dissolve
+  l'elemento e lo rimuove dalla pagina.
+
+### Modificato
+- `app/views/layouts/_flash.html.erb`: i messaggi usano `data-controller="auto-dismiss"` con una dissolvenza di 500 ms.
+
+## 2026-12-12 — Font Awesome Free
+
+### Aggiunto
+- `vendor/assets/fonts/fontawesome/`: Font Awesome Free 7.3.1 (versione web ufficiale da GitHub), con `css/all.min.css`,
+  `webfonts/*.woff2` e `LICENSE.txt`. Senza Node e senza JavaScript: Propshaft serve il CSS e riscrive gli URL dei font
+  con il digest.
+- `app/views/layouts/application.html.erb`: `stylesheet_link_tag "fontawesome/css/all.min"` prima del CSS dell'app.
+  Uso: `<i class="fa-solid fa-shield-halved"></i>`, `fa-regular …`, `fa-brands …`.
+  Per aggiornare: sostituire i file con quelli di `fontawesome-free-<versione>-web.zip`.
+
+## 2026-12-12 — Icone nella barra di navigazione
+
+### Modificato
+- `app/views/layouts/_navbar.html.erb`: icone Font Awesome su "Amministrazione" (`fa-user-shield`), sul nome
+  dell'utente (`fa-circle-user`) e su "Esci" (`fa-right-from-bracket`); le icone hanno `aria-hidden` perché il testo resta visibile.
+
+## 2026-12-12 — Tema scuro per Administrate
+
+### Aggiunto
+- `lib/assets/stylesheets/administrate_dark.css`: tema scuro per il pannello `/admin` (pagina, barra laterale, tabelle,
+  pulsanti, campi, select/selectize, ricerca, messaggi flash), con gli stessi colori del tema `dark` di daisyUI.
+  Sta in `lib/assets` e non in `app/assets`, così `stylesheet_link_tag :app` non lo carica nelle pagine dell'app.
+- `config/initializers/administrate.rb`: `Administrate::Engine.add_stylesheet("administrate_dark")`, chiamato una sola
+  volta all'avvio perché `add_stylesheet` non elimina i duplicati.
+
+## 2026-12-12 — Localizzazione italiana completa
+
+### Modificato
+- `config/locales/it.yml`:
+  - nomi dei ruoli secondo la convenzione degli enum (`activerecord.attributes.user/role`): `admin` → Amministratore,
+    `regular` → Operatore;
+  - etichette `failed_attempts` e `locked_at`; testo alternativo dei loghi (`logo_alt`).
+- `app/dashboards/user_dashboard.rb`: il campo `role` di Administrate usa coppie [etichetta tradotta, valore], calcolate
+  da una lambda a ogni richiesta e non una volta sola all'avvio.
+- `app/views/fields/select/_index.html.erb` e `_show.html.erb`: le view di Administrate per i campi Select mostrano
+  l'etichetta dell'opzione invece del valore salvato.
+- Logo nella barra, nella pagina di benvenuto e nella pagina di login: `alt` tradotto ("Logo Delatrix") invece di
+  `navbar-logo` / `main-logo` / `login-logo`.
+- `public/400.html`, `404.html`, `406-unsupported-browser.html`, `422.html`, `500.html`: pagine di errore statiche
+  tradotte in italiano, con `lang="it"`.
+- `spec/requests/admin/users_spec.rb`: test sui ruoli tradotti nell'elenco e nel form.
+
+### Già in italiano (verificato)
+- Devise (`devise-i18n`), Administrate (`administrate.it.yml` completo), messaggi di validazione, date e orari (`rails-i18n`),
+  attributi del modello, lingua predefinita `it` e fuso `Rome`.
+
+## 2026-12-12 — Fix: tema chiaro in Administrate dopo la navigazione con Turbo
+
+### Corretto
+- `lib/assets/stylesheets/administrate_dark.css`: aprendo "Nuovo utente" o "Modifica" con un clic, Turbo Drive
+  riaggiungeva `administrate/application.css` **dopo** il tema scuro, che veniva sovrascritto (nella pagina caricata la
+  prima volta quel CSS risultava collegato con un indirizzo `blob:` e Turbo non lo riconosceva come già presente).
+  Ora ogni selettore ha il prefisso `html`, così pesa di più dell'equivalente di Administrate e vince a prescindere
+  dall'ordine di caricamento. Non si usa il nesting CSS: `:is()` darebbe a tutta la lista il peso del selettore più forte.
+- `app/views/fields/password/_form.html.erb` (override di Administrate): campi password con
+  `autocomplete="new-password"` e senza valore precompilato. Prima Chromium inseriva le credenziali salvate
+  dell'amministratore nei form "Nuovo utente" e "Modifica", con il rischio di assegnare la password dell'amministratore
+  a un altro utente.
+- `spec/requests/admin/users_spec.rb`: test su `autocomplete="new-password"`.
+
+## 2026-12-12 — README e licenza
+
+### Modificato
+- `LICENCE.md`: licenza MIT in italiano e inglese, con indice. Mantenuti anno, titolare (CESI CGIL Friuli Venezia Giulia)
+  e intestazione dell'autore. Rimossi il testo inglese duplicato e l'immagine del logo, il cui percorso
+  (`assets/20260716_075201_davosky-logo.svg`) non esiste nel progetto. Aggiunta una nota: in caso di discrepanze fa
+  fede il testo inglese.
+- `README.md`: il file precedente descriveva un altro progetto (Fitupe). Riscritto per Delatrix con scopo e flusso,
+  funzionalità, stack, sviluppo locale, test, struttura e una guida di deploy su AlmaLinux 9 + Apache + Phusion Passenger
+  (pacchetti, PostgreSQL, Ruby con rbenv, variabili d'ambiente, virtual host, SELinux, HTTPS con certbot, Solid Queue
+  come servizio systemd, procedura di aggiornamento).
+
+## 2026-12-12 — HTTPS in produzione
+
+### Modificato
+- `config/environments/production.rb`: attivati `config.assume_ssl = true` e `config.force_ssl = true`
+  (cookie `secure`, Strict-Transport-Security, URL generati in https).
+- `README.md` (deploy, HTTPS): `certbot --apache --redirect`. Con `assume_ssl` Rails considera HTTPS ogni richiesta e
+  non reindirizza l'HTTP, quindi il redirect lo fa Apache sulla porta 80. Aggiunta la verifica con `curl -I`.
+
+## 2026-12-12 — Test: copertura estesa e misurata
+
+### Aggiunto
+- Gemma `simplecov` (solo test), configurata in `spec/spec_helper.rb` con copertura dei branch; `/coverage/` in `.gitignore`.
+- `spec/requests/sessions_spec.rb`: login con username in maiuscolo o con spazi, nessun flash sulla pagina di login,
+  nessun link di registrazione o recupero password, blocco dopo 5 tentativi falliti, rifiuto di un account bloccato,
+  logout.
+- `spec/requests/welcome_spec.rb`: saluto, barra di navigazione, `lang="it"` e `data-theme="dark"`, flash con `auto-dismiss`.
+- `spec/controllers/application_controller_spec.rb`: redirect con avviso quando Pundit nega l'accesso
+  (aggiunto `Devise::Test::ControllerHelpers` in `spec/support/devise.rb`).
+- `spec/policies/application_policy_spec.rb`: tutto negato per default.
+- `spec/seeds/seeds_spec.rb`: i seeds creano l'amministratore fittizio e sono idempotenti.
+- `spec/models/user_spec.rb`: normalizzazione di username ed email, formato e lunghezza dello username, email non
+  valida, conferma password, `full_name`.
+- `spec/requests/admin/users_spec.rb`: un operatore non può modificare né eliminare, pagina di dettaglio, pulsante
+  elimina solo sulle righe degli altri utenti, errori di validazione.
+
+### Risultato
+- 58 test, 0 falliti. Copertura delle righe 95,4%, dei branch 100%: modelli, policy, controller e dashboard al 100%.
+  Restano scoperte solo `ApplicationJob` e `ApplicationMailer`, classi base generate da Rails e non ancora usate.
+  RuboCop e Brakeman puliti.
+
+## 2026-12-12 — Pulizia da audit di sovra-ingegnerizzazione (ponytail-audit)
+
+### Rimosso
+- `app/views/pwa/manifest.json.erb` e `service-worker.js`: le route PWA sono commentate, quindi non venivano mai serviti.
+- `config/locales/en.yml` ("Hello world") e `config/locales/devise.en.yml`: le lingue disponibili sono solo `[:it]`.
+- `app/javascript/controllers/hello_controller.js`: l'esempio generato da Rails, mai usato.
+- `app/assets/stylesheets/application.css`: conteneva solo commenti ma veniva caricato in ogni pagina tramite
+  `stylesheet_link_tag :app`.
+
+### Semplificato
+- `app/views/fields/select/_show.html.erb`: era identico a `_index`, ora lo richiama.
+- `app/javascript/controllers/auto_dismiss_controller.js`: rimosso il valore `delay`, che nessuno impostava; ritardo
+  fisso di 1,5 s.
+
+### Non applicato (in attesa di decisione)
+- Kamal/Docker/Thruster (`config/deploy.yml`, `.kamal/`, `Dockerfile`, `bin/kamal`, `bin/thrust`, …), `jbuilder` e
+  `image_processing`: oggi non sono usati, ma CLAUDE.md li elenca tra le gemme del progetto.
+- `ApplicationMailer` e i layout mailer: base standard di Rails, mantenuta.
+
+## 2026-12-12 — Test nella CI
+
+### Modificato
+- `config/ci.rb` (`bin/ci`): aggiunti i passaggi "Tests: Prepare database" (`RAILS_ENV=test bin/rails db:prepare`) e
+  "Tests: RSpec". Prima la CI eseguiva solo stile e controlli di sicurezza, senza test.
+- `.github/workflows/ci.yml`:
+  - nuovo job `test` con un servizio PostgreSQL 17: prepara il database, compila Tailwind ed esegue RSpec;
+  - trigger dei push corretto da `master` a `main`, il ramo principale del repository (prima i push non avviavano la CI).
+
+### Verifica
+- `bin/ci`: tutti i passaggi superati (RuboCop, bundler-audit, importmap audit, Brakeman con `--exit-on-warn`,
+  58 test RSpec, 0 falliti). Copertura 95,4% delle righe, 100% dei branch.
+
+## 2026-12-12 — graphify-out ignorato da git
+
+### Modificato
+- `.gitignore`: aggiunto `/graphify-out/` (grafo, report, cache e manifest di graphify), generato in locale e
+  rigenerabile con `/graphify`.

@@ -1,0 +1,26 @@
+<% content_for :title, t(".sign_in") %>
+<%# main has py-12 (6rem): fill the remaining viewport and center the card %>
+<div class="flex min-h-[calc(100vh-6rem)] items-center justify-center">
+  <div class="card w-full max-w-sm bg-base-100 shadow-xl">
+    <div class="card-body">
+      <h1 class="card-title text-2xl">
+        <%= image_tag("login/login-logo.svg", class: "img-fluid", alt: t("logo_alt")) %>
+      </h1>
+      <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "space-y-4" }) do |f| %>
+        <fieldset class="fieldset">
+          <%= f.label :username, class: "fieldset-legend" %>
+          <%= f.text_field :username, autofocus: true, autocomplete: "username", required: true, class: "input w-full" %>
+          <%= f.label :password, class: "fieldset-legend" %>
+          <%= f.password_field :password, autocomplete: "current-password", required: true, class: "input w-full" %>
+          <% if devise_mapping.rememberable? %>
+            <label class="label mt-2">
+              <%= f.check_box :remember_me, class: "checkbox checkbox-sm" %>
+              <%= User.human_attribute_name(:remember_me) %>
+            </label>
+          <% end %>
+        </fieldset>
+        <%= f.submit t(".sign_in"), class: "btn btn-primary w-full" %>
+      <% end %>
+    </div>
+  </div>
+</div>

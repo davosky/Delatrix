@@ -1,0 +1,37 @@
+it:
+  activerecord:
+    models:
+      user:
+        one: Utente
+        other: Utenti
+    attributes:
+      user:
+        username: Nome utente
+        first_name: Nome
+        last_name: Cognome
+        full_name: Nome e cognome
+        email: Email
+        region: Regione
+        province: Provincia
+        role: Ruolo
+        password: Password
+        password_confirmation: Conferma password
+        remember_me: Ricordami
+        failed_attempts: Tentativi falliti
+        locked_at: Bloccato il
+      user/role:
+        admin: Amministratore
+        regular: Operatore
+  logo_alt: Logo Delatrix
+  authorization:
+    not_authorized: Non sei autorizzato a eseguire questa azione.
+  navbar:
+    admin: Amministrazione
+    sign_out: Esci
+  welcome:
+    index:
+      title: Benvenuto
+      greeting: Benvenuto, %{name}
+      intro: >-
+        Delatrix raccoglie i report inviati dai server via posta elettronica,
+        li traduce in un linguaggio semplice e li ordina per categoria e nel tempo.

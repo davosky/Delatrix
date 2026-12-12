@@ -1,0 +1,165 @@
+/*
+ * Dark theme for the Administrate back office (/admin).
+ * Registered in config/initializers/administrate.rb.
+ * Colors mirror the daisyUI "dark" theme used by the main app.
+ * Kept out of app/assets so `stylesheet_link_tag :app` does not load it on app pages.
+ *
+ * Every selector is prefixed with `html` so it outranks the matching Administrate selector
+ * regardless of load order: Turbo Drive can re-append administrate/application.css after
+ * this file when navigating between admin pages.
+ */
+:root {
+  color-scheme: dark;
+  --base-100: oklch(25.33% 0.016 252.42);
+  --base-200: oklch(23.26% 0.014 253.1);
+  --base-300: oklch(21.15% 0.012 254.09);
+  --base-content: oklch(97.807% 0.029 256.847);
+  --muted: oklch(70% 0.02 256);
+  --border: oklch(32% 0.016 252);
+  --primary: oklch(58% 0.233 277.117);
+  --primary-hover: oklch(50% 0.233 277.117);
+  --primary-content: oklch(96% 0.018 272.314);
+  --link: oklch(72% 0.16 277);
+  --error: oklch(71% 0.194 13.428);
+  --error-content: oklch(27% 0.105 12.094);
+  --success: oklch(76% 0.177 163.223);
+  --success-content: oklch(37% 0.077 168.94);
+  --warning: oklch(82% 0.189 84.429);
+  --warning-content: oklch(41% 0.112 45.904);
+  --info: oklch(74% 0.16 232.661);
+  --info-content: oklch(29% 0.066 243.157);
+  --focus-ring: 3px solid oklch(58% 0.233 277.117 / 0.6);
+}
+
+/* Page */
+html:root { background-color: var(--base-200); }
+html body { color: var(--base-content); }
+html hr, html tr, html .main-content__header { border-color: var(--border); }
+html .main-content {
+  background-color: var(--base-100);
+  box-shadow: 0 0 6px 0 rgb(0 0 0 / 0.4), 0 2px 2px rgb(0 0 0 / 0.5);
+}
+
+/* Sidebar */
+html .navigation__link { color: var(--base-content); }
+html .navigation__link:hover { background-color: var(--base-100); color: var(--base-content); }
+
+/* Links */
+html a,
+html .link:is(button, [type=button], [type=reset], [type=submit]) { color: var(--link); }
+html a:hover,
+html .link:is(button, [type=button], [type=reset], [type=submit]):hover { color: var(--base-content); }
+html a.link--danger,
+html .link:is(button, [type=button], [type=reset], [type=submit]).link--danger { color: var(--error); }
+html a.link--danger:hover,
+html .link:is(button, [type=button], [type=reset], [type=submit]).link--danger:hover { color: var(--base-content); }
+html a:focus,
+html tbody tr:focus,
+html [type=checkbox]:focus,
+html [type=radio]:focus,
+html [type=file]:focus,
+html select:focus { outline: var(--focus-ring); }
+
+/* Buttons */
+html button, html [type=button], html [type=reset], html [type=submit], html .button {
+  background-color: var(--primary);
+  color: var(--primary-content);
+}
+html button:not(.link):hover, html [type=button]:not(.link):hover, html [type=reset]:not(.link):hover,
+html [type=submit]:not(.link):hover, html .button:not(.link):hover {
+  background-color: var(--primary-hover);
+  color: var(--primary-content);
+}
+html button:not(.link):disabled:hover, html [type=button]:not(.link):disabled:hover,
+html [type=reset]:not(.link):disabled:hover, html [type=submit]:not(.link):disabled:hover {
+  background-color: var(--primary);
+}
+html .button--alt { background-color: transparent; border-color: var(--primary); color: var(--link); }
+html .button--alt:not(.link):hover { background-color: var(--primary); color: var(--primary-content); }
+html .button--danger { background-color: var(--error); color: var(--error-content); }
+html .button--danger:not(.link):hover,
+html .button--danger:not(.link):disabled:hover {
+  background-color: var(--error);
+  color: var(--error-content);
+  filter: brightness(0.9);
+}
+
+/* Tables */
+html tbody tr:hover { background-color: var(--base-200); }
+html .attribute-label, html .cell-label__sort-indicator svg { color: var(--muted); }
+html .cell-label:hover a { color: var(--link); }
+html .cell-label:hover svg { fill: var(--link); }
+html .attribute--nested, html .field-unit--nested { border-color: var(--border); }
+
+/* Form fields */
+html [type=color], html [type=date], html [type=datetime-local], html [type=email], html [type=month],
+html [type=number], html [type=password], html [type=search], html [type=tel], html [type=text],
+html [type=time], html [type=url], html [type=week], html input:not([type]), html textarea, html select {
+  background-color: var(--base-200);
+  border: 1px solid var(--border);
+  color: var(--base-content);
+}
+html [type=color]:hover, html [type=date]:hover, html [type=datetime-local]:hover, html [type=email]:hover,
+html [type=month]:hover, html [type=number]:hover, html [type=password]:hover, html [type=search]:hover,
+html [type=tel]:hover, html [type=text]:hover, html [type=time]:hover, html [type=url]:hover,
+html [type=week]:hover, html input:not([type]):hover, html textarea:hover {
+  border-color: var(--muted);
+}
+html [type=color]:focus, html [type=date]:focus, html [type=datetime-local]:focus, html [type=email]:focus,
+html [type=month]:focus, html [type=number]:focus, html [type=password]:focus, html [type=search]:focus,
+html [type=tel]:focus, html [type=text]:focus, html [type=time]:focus, html [type=url]:focus,
+html [type=week]:focus, html input:not([type]):focus, html textarea:focus {
+  border-color: var(--primary);
+}
+html [type=color]:disabled, html [type=date]:disabled, html [type=datetime-local]:disabled,
+html [type=email]:disabled, html [type=month]:disabled, html [type=number]:disabled,
+html [type=password]:disabled, html [type=search]:disabled, html [type=tel]:disabled,
+html [type=text]:disabled, html [type=time]:disabled, html [type=url]:disabled, html [type=week]:disabled,
+html input:not([type]):disabled, html textarea:disabled {
+  background-color: var(--base-300);
+}
+html .field-unit--required label::after { color: var(--error); }
+
+/* Select fields (Administrate enhances them with selectize) */
+html .selectize-input, html .selectize-input.full,
+html .selectize-control.single .selectize-input,
+html .selectize-control.single .selectize-input.input-active,
+html .selectize-dropdown, html .selectize-dropdown .optgroup-header {
+  background: var(--base-200);
+  background-image: none;
+  border-color: var(--border);
+  box-shadow: none;
+  color: var(--base-content);
+}
+html .selectize-dropdown, html .selectize-input, html .selectize-input input { color: var(--base-content); }
+html .selectize-dropdown .active { background-color: var(--primary); color: var(--primary-content); }
+html .selectize-dropdown .create { color: var(--muted); }
+html .selectize-input.dropdown-active::before { background: var(--border); }
+html .selectize-control .selectize-input.disabled { background-color: var(--base-300); }
+html .selectize-control.single .selectize-input::after {
+  border-color: var(--muted) transparent transparent transparent;
+}
+html .selectize-control.single .selectize-input.dropdown-active::after {
+  border-color: transparent transparent var(--muted) transparent;
+}
+
+/* Search */
+html .search__clear-icon, html .search__tooltip svg { color: var(--muted); }
+html .search__clear-icon:hover, html .search__tooltip svg:hover { color: var(--link); }
+html .search__tooltip-popover {
+  background-color: var(--base-300);
+  border-color: var(--border);
+  color: var(--base-content);
+}
+
+/* Flash messages */
+html .flash-alert { background-color: var(--warning); color: var(--warning-content); }
+html .flash-error { background-color: var(--error); color: var(--error-content); }
+html .flash-notice { background-color: var(--info); color: var(--info-content); }
+html .flash-success { background-color: var(--success); color: var(--success-content); }
+html .flash-alert a, html .flash-error a, html .flash-notice a, html .flash-success a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+html mark { background-color: var(--warning); color: var(--warning-content); }

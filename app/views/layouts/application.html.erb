@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="<%= I18n.locale %>" data-theme="dark">
   <head>
     <title><%= content_for(:title) || "Delatrix" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -19,12 +19,15 @@
     <link rel="apple-touch-icon" href="/icon.png">
 
     <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag "fontawesome/css/all.min", "data-turbo-track": "reload" %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
-    <main class="container mx-auto mt-28 px-5 flex">
+  <body class="min-h-screen bg-base-200 text-base-content">
+    <%= render "layouts/navbar" if user_signed_in? %>
+    <main class="container mx-auto px-5 py-12">
+      <%= render "layouts/flash" unless devise_controller? %>
       <%= yield %>
     </main>
   </body>

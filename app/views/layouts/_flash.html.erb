@@ -1,0 +1,5 @@
+<% { notice: "alert-success", alert: "alert-error" }.each do |type, css| %>
+  <% if flash[type].present? %>
+    <div class="alert <%= css %> mb-6 transition-opacity duration-500" data-controller="auto-dismiss" role="<%= type == :alert ? "alert" : "status" %>"><span><%= flash[type] %></span></div>
+  <% end %>
+<% end %>

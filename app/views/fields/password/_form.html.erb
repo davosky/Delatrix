@@ -1,0 +1,8 @@
+<%# "new-password" stops the browser from autofilling the admin's own saved credentials
+    into another user's form (and from echoing a value back into the field). %>
+<div class="field-unit__label">
+  <%= f.label field.attribute %>
+</div>
+<div class="field-unit__field">
+  <%= f.password_field field.attribute, autocomplete: "new-password" %>
+</div>

@@ -1,1 +1,7 @@
 @import "tailwindcss";
+
+/* daisyUI standalone bundle (no Node): https://daisyui.com/docs/install/rails/ */
+@plugin "./daisyui.mjs" {
+  themes: dark --default;
+}
+

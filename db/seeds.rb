@@ -1,9 +1,9 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
-#
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
+# Fictitious credentials, safe to publish: used for test/demo only.
+# The real development admin must be created manually (rails console), never here.
+User.find_or_create_by!(username: "utente") do |user|
+  user.first_name = "Utente"
+  user.last_name = "Demo"
+  user.role = "admin"
+  user.password = "pAssword1234567"
+  user.password_confirmation = "pAssword1234567"
+end
