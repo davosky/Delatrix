@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-12 — Sicurezza: `image_processing` aggiornata
+
+### Modificato
+- `Gemfile` / `Gemfile.lock`: `image_processing` 1.14.0 → 2.3.1 (PR Dependabot #3).
+  Motivo: due vulnerabilità critiche nella 1.14.0 (GHSA-jm85-wxjw-3vv5, GHSA-v99p-m5vm-fqqc: esecuzione di codice/comandi)
+  che facevano fallire `bundler-audit` in CI.
+
 ## 2026-12-12 — CI: `actions/cache` aggiornata
 
 ### Modificato
