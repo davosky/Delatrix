@@ -45,6 +45,7 @@ it:
       empty: Nessun log trovato.
       search: Cerca
       reset: Azzera
+      select: Seleziona un codice log per vederne il dettaglio.
       previous: Precedenti
       next: Successivi
     show:

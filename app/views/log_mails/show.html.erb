@@ -1,26 +1,28 @@
 <% content_for :title, t(".title", code: @log_mail.log_code) %>
-<section class="card bg-base-100 shadow-sm">
-  <div class="card-body">
-    <h1 class="card-title text-2xl"><%= t(".title", code: @log_mail.log_code) %></h1>
-    <dl class="grid grid-cols-[max-content_1fr] gap-x-6 gap-y-1">
-      <dt class="opacity-70"><%= LogMail.human_attribute_name(:log_date) %></dt>
-      <dd><%= l(@log_mail.log_date) %></dd>
-      <dt class="opacity-70"><%= LogMail.human_attribute_name(:server_fqdn) %></dt>
-      <dd><%= @log_mail.server_fqdn %></dd>
-      <dt class="opacity-70"><%= LogMail.human_attribute_name(:server_ip) %></dt>
-      <dd><%= @log_mail.server_ip %></dd>
-    </dl>
-    <pre class="bg-base-200 rounded-box p-4 overflow-x-auto text-sm"><%= @log_mail.content %></pre>
-    <div class="card-actions justify-between">
-      <%= link_to log_mails_path, class: "btn btn-sm" do %>
-        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> <%= t(".back") %>
-      <% end %>
-      <% if policy(@log_mail).destroy? %>
-        <%= button_to @log_mail, method: :delete, class: "btn btn-sm btn-error",
-              form: { data: { turbo_confirm: t(".confirm_destroy") } } do %>
-          <i class="fa-solid fa-trash" aria-hidden="true"></i> <%= t(".destroy") %>
+<%= turbo_frame_tag "log_mail_detail" do %>
+  <section class="card bg-base-100 shadow-sm">
+    <div class="card-body">
+      <h1 class="card-title text-2xl"><%= t(".title", code: @log_mail.log_code) %></h1>
+      <dl class="grid grid-cols-[max-content_1fr] gap-x-6 gap-y-1">
+        <dt class="opacity-70"><%= LogMail.human_attribute_name(:log_date) %></dt>
+        <dd><%= l(@log_mail.log_date) %></dd>
+        <dt class="opacity-70"><%= LogMail.human_attribute_name(:server_fqdn) %></dt>
+        <dd><%= @log_mail.server_fqdn %></dd>
+        <dt class="opacity-70"><%= LogMail.human_attribute_name(:server_ip) %></dt>
+        <dd><%= @log_mail.server_ip %></dd>
+      </dl>
+      <pre class="bg-base-200 rounded-box p-4 max-h-[70vh] overflow-auto text-sm"><%= @log_mail.content %></pre>
+      <div class="card-actions justify-between">
+        <%= link_to log_mails_path, class: "btn btn-sm", data: { turbo_frame: "_top" } do %>
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> <%= t(".back") %>
         <% end %>
-      <% end %>
+        <% if policy(@log_mail).destroy? %>
+          <%= button_to @log_mail, method: :delete, class: "btn btn-sm btn-error",
+                form: { data: { turbo_confirm: t(".confirm_destroy"), turbo_frame: "_top" } } do %>
+            <i class="fa-solid fa-trash" aria-hidden="true"></i> <%= t(".destroy") %>
+          <% end %>
+        <% end %>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
+<% end %>

@@ -48,6 +48,17 @@ RSpec.describe "LogMails" do
       end
     end
 
+    it "mette tabella e dettaglio in due Turbo Frame" do
+      get log_mails_path
+      expect(response.body).to include('id="log_mails_table"', 'id="log_mail_detail"',
+                                       'data-turbo-frame="log_mail_detail"')
+    end
+
+    it "restituisce il dettaglio dentro il frame log_mail_detail" do
+      get log_mail_path(log_mail), headers: { "Turbo-Frame" => "log_mail_detail" }
+      expect(response.body).to include('<turbo-frame id="log_mail_detail"', "Ban 203.0.113.5")
+    end
+
     it "mostra il dettaglio con il contenuto" do
       get log_mail_path(log_mail)
       expect(response.body).to include("Ban 203.0.113.5")

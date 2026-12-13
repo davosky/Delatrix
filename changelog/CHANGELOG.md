@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## 2026-12-13 — Elenco e dettaglio dei log con Turbo Frame
+
+### Modificato
+- `app/views/log_mails/index.html.erb`: pagina divisa in due colonne (su schermi larghi). A sinistra il frame
+  `log_mails_table` (tabella e paginazione): ricerca, "Azzera" e cambio pagina aggiornano solo la tabella e l'URL.
+  A destra il frame `log_mail_detail`: cliccando un codice log il dettaglio si carica lì, senza lasciare l'elenco.
+- `app/views/log_mails/show.html.erb`: contenuto dentro il frame `log_mail_detail` (aperta direttamente resta una
+  pagina normale); "Torna all'elenco" ed "Elimina" aggiornano la pagina intera (`_top`), così l'elenco riflette
+  l'eliminazione. Il testo del log ha un'altezza massima con scorrimento.
+- Spec di richiesta per i frame.
+
 ## 2026-12-13 — Ricerca nell'elenco dei log (Ransack)
 
 ### Aggiunto
