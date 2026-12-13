@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-13 — Elenco log: codice come bottone
+
+### Modificato
+- `app/views/log_mails/index.html.erb`: il codice log è un bottone largo quanto la colonna, con il numero al centro,
+  al posto del link testuale. Richiesta dell'utente.
+
 ## 2026-12-13 — Barra di navigazione: link "Log" accanto al logo
 
 ### Modificato

@@ -18,7 +18,7 @@
           <tbody>
             <% @log_mails.each do |log_mail| %>
               <tr>
-                <td><%= link_to log_mail.log_code, log_mail, class: "link link-primary" %></td>
+                <td><%= link_to log_mail.log_code, log_mail, class: "btn btn-sm btn-primary w-full" %></td>
                 <td><%= l(log_mail.log_date) %></td>
                 <td><%= log_mail.server_fqdn %></td>
                 <td><%= log_mail.server_ip %></td>
