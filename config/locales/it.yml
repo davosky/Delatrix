@@ -42,7 +42,9 @@ it:
   log_mails:
     index:
       title: Log ricevuti
-      empty: Nessun log ricevuto.
+      empty: Nessun log trovato.
+      search: Cerca
+      reset: Azzera
       previous: Precedenti
       next: Successivi
     show:

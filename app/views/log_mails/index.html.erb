@@ -2,6 +2,24 @@
 <section class="card bg-base-100 shadow-sm">
   <div class="card-body">
     <h1 class="card-title text-2xl"><%= t(".title") %></h1>
+    <%= search_form_for @q, html: { class: "flex flex-wrap items-end gap-2", role: "search" } do |f| %>
+      <label class="flex flex-col gap-1">
+        <span class="text-sm opacity-70"><%= LogMail.human_attribute_name(:log_date) %></span>
+        <%= f.date_field :log_date_eq, class: "input input-sm" %>
+      </label>
+      <label class="flex flex-col gap-1">
+        <span class="text-sm opacity-70"><%= LogMail.human_attribute_name(:server_ip) %></span>
+        <%= f.search_field :server_ip_cont, class: "input input-sm", placeholder: "88.41.156.158" %>
+      </label>
+      <label class="flex flex-col gap-1">
+        <span class="text-sm opacity-70"><%= LogMail.human_attribute_name(:server_fqdn) %></span>
+        <%= f.search_field :server_fqdn_cont, class: "input input-sm", placeholder: "server.example.net" %>
+      </label>
+      <button type="submit" class="btn btn-sm btn-primary">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> <%= t(".search") %>
+      </button>
+      <%= link_to t(".reset"), log_mails_path, class: "btn btn-sm btn-ghost" %>
+    <% end %>
     <% if @log_mails.empty? %>
       <p class="opacity-70"><%= t(".empty") %></p>
     <% else %>

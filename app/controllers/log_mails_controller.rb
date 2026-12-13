@@ -3,7 +3,8 @@ class LogMailsController < ApplicationController
 
   def index
     authorize LogMail
-    @log_mails = policy_scope(LogMail).newest_first
+    @q = policy_scope(LogMail).ransack(params[:q])
+    @log_mails = @q.result.newest_first
       .select(:id, :log_code, :log_date, :server_fqdn, :server_ip).page(params[:page])
   end
 

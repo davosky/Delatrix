@@ -19,6 +19,35 @@ RSpec.describe "LogMails" do
       expect(response.body).to include("web1.example.test")
     end
 
+    context "quando cerca" do
+      let!(:other) do
+        create(:log_mail, server_fqdn: "db1.example.test", server_ip: "198.51.100.7", log_date: Date.new(2026, 1, 2))
+      end
+
+      it "filtra per FQDN" do
+        get log_mails_path, params: { q: { server_fqdn_cont: "db1" } }
+        expect(response.body).to include("db1.example.test")
+        expect(response.body).not_to include("web1.example.test")
+      end
+
+      it "filtra per IP" do
+        get log_mails_path, params: { q: { server_ip_cont: "198.51" } }
+        expect(response.body).to include("db1.example.test")
+        expect(response.body).not_to include("web1.example.test")
+      end
+
+      it "filtra per data del log" do
+        get log_mails_path, params: { q: { log_date_eq: "2026-01-02" } }
+        expect(response.body).to include("db1.example.test")
+        expect(response.body).not_to include("web1.example.test")
+      end
+
+      it "ignora i campi non ammessi" do
+        get log_mails_path, params: { q: { content_cont: "nulla" } }
+        expect(response.body).to include("db1.example.test", "web1.example.test")
+      end
+    end
+
     it "mostra il dettaglio con il contenuto" do
       get log_mail_path(log_mail)
       expect(response.body).to include("Ban 203.0.113.5")

@@ -64,3 +64,5 @@ group :test do
   gem "capybara"
   gem "simplecov", require: false
 end
+
+gem "ransack", "~> 6.1"

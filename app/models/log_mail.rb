@@ -12,6 +12,10 @@ class LogMail < ApplicationRecord
 
   scope :newest_first, -> { order(log_date: :desc, log_code: :desc) }
 
+  # Ransack allowlist: only these columns can be searched from params.
+  def self.ransackable_attributes(_auth_object = nil) = %w[log_date server_ip server_fqdn]
+  def self.ransackable_associations(_auth_object = nil) = []
+
   private
 
   def server_ip_must_be_an_ip_address

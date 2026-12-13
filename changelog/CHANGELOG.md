@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## 2026-12-13 — Ricerca nell'elenco dei log (Ransack)
+
+### Aggiunto
+- Gemma `ransack` (6.1).
+- `app/views/log_mails/index.html.erb`: barra di ricerca sotto il titolo con data del log (uguale), IP e FQDN
+  (contengono il testo), più i pulsanti "Cerca" e "Azzera". La paginazione mantiene i filtri.
+- `LogMail.ransackable_attributes`: solo `log_date`, `server_ip`, `server_fqdn` sono ricercabili; i parametri
+  su altri campi (es. `content`) vengono ignorati.
+- `LogMailsController#index`: usa `ransack` sullo scope di Pundit.
+- Spec di richiesta per i tre filtri e per i campi non ammessi.
+
 ## 2026-12-13 — Testo più grande del 10%
 
 ### Modificato
