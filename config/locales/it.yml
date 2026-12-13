@@ -4,6 +4,9 @@ it:
       user:
         one: Utente
         other: Utenti
+      log_mail:
+        one: Log
+        other: Log
     attributes:
       user:
         username: Nome utente
@@ -19,6 +22,13 @@ it:
         remember_me: Ricordami
         failed_attempts: Tentativi falliti
         locked_at: Bloccato il
+      log_mail:
+        log_code: Codice log
+        server_fqdn: Server (FQDN)
+        server_ip: Indirizzo IP
+        log_date: Data del log
+        content: Contenuto
+        message_id: Message-ID
       user/role:
         admin: Amministratore
         regular: Operatore
@@ -28,6 +38,20 @@ it:
   navbar:
     admin: Amministrazione
     sign_out: Esci
+    log_mails: Log
+  log_mails:
+    index:
+      title: Log ricevuti
+      empty: Nessun log ricevuto.
+      previous: Precedenti
+      next: Successivi
+    show:
+      title: Log n. %{code}
+      back: Torna all'elenco
+      destroy: Elimina
+      confirm_destroy: Eliminare questo log?
+    destroy:
+      destroyed: Log eliminato.
   welcome:
     index:
       title: Benvenuto

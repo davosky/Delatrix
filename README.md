@@ -68,6 +68,14 @@ In sviluppo e nei test sono lette dal file `.env` (con `dotenv-rails`), che **no
 DATABASE_HOST=localhost
 DATABASE_USER=...
 DATABASE_PASSWORD=...
+
+# Casella IMAP da cui scaricare i log (SSL sulla porta 993)
+LOGMAIL_ADDRESS=...
+LOGMAIL_USERNAME=...
+LOGMAIL_PASSWORD=...
+LOGMAIL_IMAP=imap.example.net
+LOGMAIL_CRYPT=SSL
+LOGMAIL_PORT=993
 ```
 
 ### Avvio
@@ -76,6 +84,15 @@ DATABASE_PASSWORD=...
 bin/setup            # installa le gemme e prepara il database
 bin/dev              # avvia Rails e il watcher di Tailwind su http://localhost:3000
 ```
+
+### Scaricare i log dalla posta
+
+```bash
+bin/rails log_mails:fetch   # scarica le mail non lette, salva gli allegati, le segna come lette e le sposta in log_letti
+```
+
+In produzione lo stesso lavoro gira ogni 15 minuti con `LogMailFetchJob` (`config/recurring.yml`).
+Le mail con un soggetto non riconosciuto restano non lette e vengono segnalate nel log di Rails.
 
 ### Utenti
 
@@ -193,6 +210,11 @@ RAILS_ENV=production
 RAILS_MASTER_KEY=<contenuto di config/master.key>
 DATABASE_HOST=localhost
 DELATRIX_DATABASE_PASSWORD=<password dell'utente comare>
+LOGMAIL_IMAP=<server IMAP>
+LOGMAIL_PORT=993
+LOGMAIL_CRYPT=SSL
+LOGMAIL_USERNAME=<utente della casella>
+LOGMAIL_PASSWORD=<password della casella>
 ENV
 chown root:delatrix /etc/delatrix/delatrix.env
 chmod 640 /etc/delatrix/delatrix.env

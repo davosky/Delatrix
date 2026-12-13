@@ -1,0 +1,23 @@
+class LogMailsController < ApplicationController
+  before_action :set_log_mail, only: %i[show destroy]
+
+  def index
+    authorize LogMail
+    @log_mails = policy_scope(LogMail).newest_first
+      .select(:id, :log_code, :log_date, :server_fqdn, :server_ip).page(params[:page])
+  end
+
+  def show; end
+
+  def destroy
+    @log_mail.destroy!
+    redirect_to log_mails_path, notice: t(".destroyed"), status: :see_other
+  end
+
+  private
+
+  def set_log_mail
+    @log_mail = policy_scope(LogMail).find(params[:id])
+    authorize @log_mail
+  end
+end

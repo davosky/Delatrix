@@ -1,5 +1,24 @@
 # CHANGELOG
 
+## 2026-12-13 — Step 2: importazione dei log dalla posta (`LogMail`)
+
+### Aggiunto
+- **Tabella `log_mails`** (`db/migrate/20261213160849_create_log_mails.rb`) e **modello `LogMail`**: `log_code`
+  (progressivo, univoco), `server_fqdn`, `server_ip` (validato come IPv4/IPv6), `log_date`, `content` (gli allegati
+  come testo), `message_id` (univoco, evita di importare due volte la stessa mail). Indici su FQDN e data.
+  Motivo: Step 2 di DELATRIX.md.
+- `app/services/log_mail_importer.rb`: ricava IP, FQDN e data dal soggetto
+  (`"fail2ban - <ip> - <fqdn> - <gg-mm-aaaa>: fail2ban.log"`) e salva gli allegati. Una mail = un record.
+- `app/services/log_mail_fetcher.rb`: scarica via IMAP (SSL) le mail non lette della casella configurata in `.env`
+  (`LOGMAIL_*`); quelle salvate vengono segnate come lette e spostate nella cartella IMAP `log_letti`
+  (creata se manca), le altre restano non lette nella posta in arrivo e vengono riprovate.
+- `LogMailFetchJob`, ogni 15 minuti in produzione (`config/recurring.yml`), e il task `bin/rails log_mails:fetch`.
+- `LogMailsController` (solo `index`, `show`, `destroy`, al posto dello scaffold completo: i record arrivano dalla posta),
+  `LogMailPolicy` (tutti gli utenti leggono, solo gli admin eliminano), viste con paginazione Kaminari
+  (già presente tramite Administrate, quindi nessuna nuova gemma), link "Log" nella barra di navigazione.
+- Spec: modello, servizi (IMAP simulato), job, policy, request.
+- `README.md`: variabili `LOGMAIL_*` e comando di importazione.
+
 ## 2026-12-13 — Pulizia dipendenze inutilizzate e icona dell'applicazione
 
 ### Rimosso

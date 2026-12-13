@@ -16,7 +16,7 @@ Lo scopo di questa applicazione è di ricevere, ordinare e visualizzare dati ott
 - l'applicazione crea una dasbord che contiene gli eventi nel tempo
 - l'allpicazione crea le statistiche degli eventi e raggruppa il tutto per server e tipologia evento
 
-## Step
+## Step 1
 
 1. Crea la struttura per l'accesso alla applicazione usando la gemma devise.
 2. Il nome del modello è User
@@ -35,4 +35,19 @@ Lo scopo di questa applicazione è di ricevere, ordinare e visualizzare dati ott
 3. Crea le view di devise.
 4. Crea una pagina di benvenuto ed impostala come pagina principale
 
-Per ora fermati quà.
+## Step 2
+
+1. Crea uno scaffold chiamato LogMail
+2. Crea le procedure necessarie per poter scaricare la posta elettronica e sopratutto gli allegati dei vari messaggi
+della casella descritta nel file .env
+3. Tutti gli allegati vengono salvati nella tabella apposita del database come campo text
+4. La struttura della tabella segue queste direttive:
+
+- log_code: integer (Codice Log)
+- server_fqdn: string (fqdn del server da cui arriva il log, lo ricavi dall soggetto della mail)
+- server_ip: string (fqdn del server da cui arriva il log, lo ricavi dall soggetto della mail)
+- log_date: date (la data del log)
+
+1. Il soggetto della mail viene ricevuto nella forma seguente:
+"fail2ban - 88.41.156.158 - multi.cgil-fvg.net - 13-12-2026: fail2ban.log" da ndove ricavi IP, FQDN e Data
+2. L'allegato e in formato testo (fail2ban.log)

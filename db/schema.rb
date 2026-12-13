@@ -10,9 +10,24 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_12_130513) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_13_160849) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "log_mails", force: :cascade do |t|
+    t.integer "log_code", null: false
+    t.string "server_fqdn", null: false
+    t.string "server_ip", null: false
+    t.date "log_date", null: false
+    t.text "content", null: false
+    t.string "message_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["log_code"], name: "index_log_mails_on_log_code", unique: true
+    t.index ["log_date"], name: "index_log_mails_on_log_date"
+    t.index ["message_id"], name: "index_log_mails_on_message_id", unique: true
+    t.index ["server_fqdn"], name: "index_log_mails_on_server_fqdn"
+  end
 
   create_table "users", force: :cascade do |t|
     t.string "username", null: false

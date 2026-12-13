@@ -1,0 +1,36 @@
+<% content_for :title, t(".title") %>
+<section class="card bg-base-100 shadow-sm">
+  <div class="card-body">
+    <h1 class="card-title text-2xl"><%= t(".title") %></h1>
+    <% if @log_mails.empty? %>
+      <p class="opacity-70"><%= t(".empty") %></p>
+    <% else %>
+      <div class="overflow-x-auto">
+        <table class="table table-zebra">
+          <thead>
+            <tr>
+              <th><%= LogMail.human_attribute_name(:log_code) %></th>
+              <th><%= LogMail.human_attribute_name(:log_date) %></th>
+              <th><%= LogMail.human_attribute_name(:server_fqdn) %></th>
+              <th><%= LogMail.human_attribute_name(:server_ip) %></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @log_mails.each do |log_mail| %>
+              <tr>
+                <td><%= link_to log_mail.log_code, log_mail, class: "link link-primary" %></td>
+                <td><%= l(log_mail.log_date) %></td>
+                <td><%= log_mail.server_fqdn %></td>
+                <td><%= log_mail.server_ip %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+      <div class="flex justify-between">
+        <%= link_to_prev_page @log_mails, t(".previous"), class: "btn btn-sm" %>
+        <%= link_to_next_page @log_mails, t(".next"), class: "btn btn-sm ml-auto" %>
+      </div>
+    <% end %>
+  </div>
+</section>
