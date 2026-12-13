@@ -1,7 +1,10 @@
 <% content_for :title, t(".title") %>
 <section class="card bg-base-100 shadow-sm">
   <div class="card-body">
-    <h1 class="card-title text-2xl"><%= t(".title") %></h1>
+    <h1 class="card-title text-2xl">
+      <%= image_tag("log/log_logo.svg", size: "74x74", alt: "log_logo") %>
+      <%= t(".title") %>
+    </h1>
     <hr class="my-3"/>
     <%= search_form_for @q, html: { class: "flex flex-wrap items-end gap-2", role: "search",
                                      data: { turbo_frame: "log_mails_table", turbo_action: "advance" } } do |f| %>
@@ -24,43 +27,44 @@
             data: { turbo_frame: "log_mails_table", turbo_action: "advance" } %>
     <% end %>
     <hr class="my-5"/>
-    <div class="grid gap-6 lg:grid-cols-2">
-      <%= turbo_frame_tag "log_mails_table", data: { turbo_action: "advance" } do %>
-        <% if @log_mails.empty? %>
-          <p class="opacity-70"><%= t(".empty") %></p>
-        <% else %>
-          <div class="overflow-x-auto">
-            <table class="table table-zebra">
-              <thead>
-                <tr>
-                  <th><%= LogMail.human_attribute_name(:log_code) %></th>
-                  <th><%= LogMail.human_attribute_name(:log_date) %></th>
-                  <th><%= LogMail.human_attribute_name(:server_fqdn) %></th>
-                  <th><%= LogMail.human_attribute_name(:server_ip) %></th>
+    <%= turbo_frame_tag "log_mails_table", data: { turbo_action: "advance" } do %>
+      <% if @log_mails.empty? %>
+        <p class="opacity-70"><%= t(".empty") %></p>
+      <% else %>
+        <div class="overflow-x-auto">
+          <table class="table">
+            <thead>
+              <tr>
+                <th><%= LogMail.human_attribute_name(:log_code) %></th>
+                <th><%= LogMail.human_attribute_name(:log_date) %></th>
+                <th><%= LogMail.human_attribute_name(:server_fqdn) %></th>
+                <th><%= LogMail.human_attribute_name(:server_ip) %></th>
+              </tr>
+            </thead>
+            <tbody>
+              <% @log_mails.each_with_index do |log_mail, index| %>
+                <%# Zebra stripes by hand: the detail rows would break table-zebra's nth-child count. %>
+                <% stripe = "bg-base-200" if index.odd? %>
+                <tr class="<%= stripe %>">
+                  <td><%= link_to log_mail.log_code, log_mail, class: "btn btn-sm btn-primary w-full",
+                        data: { turbo_frame: dom_id(log_mail, :detail) } %></td>
+                  <td><%= l(log_mail.log_date) %></td>
+                  <td><%= log_mail.server_fqdn %></td>
+                  <td><%= log_mail.server_ip %></td>
                 </tr>
-              </thead>
-              <tbody>
-                <% @log_mails.each do |log_mail| %>
-                  <tr>
-                    <td><%= link_to log_mail.log_code, log_mail, class: "btn btn-sm btn-primary w-full",
-                          data: { turbo_frame: "log_mail_detail" } %></td>
-                    <td><%= l(log_mail.log_date) %></td>
-                    <td><%= log_mail.server_fqdn %></td>
-                    <td><%= log_mail.server_ip %></td>
-                  </tr>
-                <% end %>
-              </tbody>
-            </table>
-          </div>
-          <div class="flex justify-between">
-            <%= link_to_prev_page @log_mails, t(".previous"), class: "btn btn-sm" %>
-            <%= link_to_next_page @log_mails, t(".next"), class: "btn btn-sm ml-auto" %>
-          </div>
-        <% end %>
+                <%# Filled by show.html.erb when the log code is clicked; hidden while empty. %>
+                <tr class="<%= stripe %> has-[turbo-frame:empty]:hidden">
+                  <td colspan="4"><%= turbo_frame_tag dom_id(log_mail, :detail) %></td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+        <div class="flex justify-between">
+          <%= link_to_prev_page @log_mails, t(".previous"), class: "btn btn-sm" %>
+          <%= link_to_next_page @log_mails, t(".next"), class: "btn btn-sm ml-auto" %>
+        </div>
       <% end %>
-      <%= turbo_frame_tag "log_mail_detail", class: "lg:sticky lg:top-4 self-start" do %>
-        <p class="opacity-70"><%= t(".select") %></p>
-      <% end %>
-    </div>
+    <% end %>
   </div>
 </section>

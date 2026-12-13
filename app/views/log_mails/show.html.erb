@@ -1,9 +1,9 @@
 <% content_for :title, t(".title", code: @log_mail.log_code) %>
-<%= turbo_frame_tag "log_mail_detail" do %>
+<%= turbo_frame_tag dom_id(@log_mail, :detail) do %>
   <section class="card bg-base-100 shadow-sm">
     <div class="card-body">
       <div class="card-actions justify-between">
-        <%= link_to log_mails_path, class: "btn btn-sm", data: { turbo_frame: "_top" } do %>
+        <%= link_to log_mails_path, class: "btn btn-sm btn-info", data: { turbo_frame: "_top" } do %>
           <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> <%= t(".back") %>
         <% end %>
         <% if policy(@log_mail).destroy? %>
@@ -13,6 +13,7 @@
           <% end %>
         <% end %>
       </div>
+      <hr class="m-3"/>
       <h1 class="card-title text-2xl"><%= t(".title", code: @log_mail.log_code) %></h1>
       <dl class="grid grid-cols-[max-content_1fr] gap-x-6 gap-y-1">
         <dt class="opacity-70"><%= LogMail.human_attribute_name(:log_date) %></dt>

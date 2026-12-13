@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## 2026-12-13 — Dettaglio log sotto il record
+
+### Modificato
+- `app/views/log_mails/index.html.erb`: niente più due colonne. Sotto ogni record c'è una riga con un Turbo Frame
+  vuoto (`detail_log_mail_<id>`, nascosto finché è vuoto): cliccando il codice log il dettaglio si apre lì.
+  Le righe alterne sono colorate a mano perché le righe di dettaglio falserebbero il conteggio di `table-zebra`.
+  Aggiunto dall'utente: logo `app/assets/images/log/log_logo.svg` accanto al titolo.
+- `app/views/log_mails/show.html.erb`: frame `dom_id(@log_mail, :detail)` al posto di `log_mail_detail`.
+  Modifiche dell'utente: "Torna all'elenco" in `btn-info` e separatore sotto i pulsanti.
+- `config/locales/it.yml`: tolto il testo `log_mails.index.select`, non più usato.
+
 ## 2026-12-13 — Dettaglio log: pulsanti in alto
 
 ### Modificato
