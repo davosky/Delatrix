@@ -1,13 +1,13 @@
 <nav class="navbar bg-base-100 shadow-sm px-5">
-  <div class="flex-1">
+  <div class="flex flex-1 items-center gap-2">
     <%= link_to root_path, class: "btn btn-ghost text-xl text-primary" do %>
       <%= image_tag("navbar/navbar-logo.svg", class: "img-fluid", alt: t("logo_alt")) %>
     <% end %>
-  </div>
-  <div class="flex flex-none items-center gap-2">
     <%= link_to log_mails_path, class: "btn btn-ghost btn-sm" do %>
       <i class="fa-solid fa-file-lines" aria-hidden="true"></i> <%= t("navbar.log_mails") %>
     <% end %>
+  </div>
+  <div class="flex flex-none items-center gap-2">
     <% if policy(User).index? %>
       <%= link_to admin_root_path, class: "btn btn-ghost btn-sm" do %>
         <i class="fa-solid fa-user-shield" aria-hidden="true"></i> <%= t("navbar.admin") %>

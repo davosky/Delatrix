@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-13 — Barra di navigazione: link "Log" accanto al logo
+
+### Modificato
+- `app/views/layouts/_navbar.html.erb`: il link "Log" passa dal gruppo di destra a subito dopo il logo. Richiesta dell'utente.
+
 ## 2026-12-13 — Step 2: importazione dei log dalla posta (`LogMail`)
 
 ### Aggiunto
