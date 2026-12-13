@@ -163,3 +163,8 @@ html .flash-alert a, html .flash-error a, html .flash-notice a, html .flash-succ
 }
 
 html mark { background-color: var(--warning); color: var(--warning-content); }
+
+/* Base text size +10%, same as the main app. */
+html {
+  font-size: 110%;
+}

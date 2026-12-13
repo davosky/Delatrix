@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-13 — Testo più grande del 10%
+
+### Modificato
+- `app/assets/tailwind/application.css` e `lib/assets/stylesheets/administrate_dark.css`: `html { font-size: 110%; }`.
+  Motivo: richiesta dell'utente. Gli stili di Tailwind, daisyUI e Administrate sono in `rem`, quindi crescono
+  del 10% anche spaziature e componenti, mantenendo le proporzioni.
+
 ## 2026-12-13 — Elenco log: codice come bottone
 
 ### Modificato

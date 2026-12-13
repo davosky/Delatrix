@@ -5,3 +5,8 @@
   themes: dark --default;
 }
 
+
+/* Base text size +10%: everything is in rem, so the whole UI scales. */
+html {
+  font-size: 110%;
+}
