@@ -119,9 +119,6 @@ changelog/CHANGELOG.md
 Ambiente di riferimento: **AlmaLinux 9** con **Apache** e **Phusion Passenger Community Edition**.
 I comandi vanno eseguiti come `root` (o con `sudo`) dove non indicato diversamente.
 
-> Nel repository ci sono anche i file di Kamal (`config/deploy.yml`, `Dockerfile`, `.kamal/`), generati da Rails.
-> Non sono usati in questo tipo di deploy.
-
 ### 1. Pacchetti di sistema
 
 ```bash
@@ -130,10 +127,8 @@ dnf config-manager --set-enabled crb
 dnf install -y git gcc gcc-c++ make patch \
   openssl-devel readline-devel zlib-devel libyaml-devel libffi-devel \
   postgresql-server postgresql-contrib libpq-devel \
-  httpd mod_ssl vips
+  httpd mod_ssl
 ```
-
-`vips` serve a `image_processing` (Active Storage).
 
 ### 2. PostgreSQL
 

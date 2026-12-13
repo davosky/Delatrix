@@ -1,5 +1,19 @@
 # CHANGELOG
 
+## 2026-12-13 — Pulizia dipendenze inutilizzate e icona dell'applicazione
+
+### Rimosso
+- **Gemme** `kamal`, `thruster`, `jbuilder`, `image_processing` (`Gemfile`, `Gemfile.lock`, elenco in `CLAUDE.md`).
+  Motivo: generate di default da Rails ma non usate; il deploy è Apache + Passenger, nessuna API JSON,
+  nessuna variante di immagini. `image_processing` aveva appena causato un alert di sicurezza critico.
+- **File di deploy Docker/Kamal**: `Dockerfile`, `.dockerignore`, `.kamal/`, `config/deploy.yml`,
+  `bin/kamal`, `bin/thrust`, `bin/docker-entrypoint`. Motivo: non usati in questo tipo di deploy.
+- `README.md`: tolti il riferimento ai file Kamal e il pacchetto `vips` (serviva solo a `image_processing`).
+
+### Modificato
+- `public/icon.svg`, `public/icon.png` (512×512): sostituito il cerchio rosso di default di Rails con la figura
+  della spia ritagliata da `app/assets/images/navbar/navbar-logo.svg`.
+
 ## 2026-12-12 — CI: `actions/checkout` aggiornata
 
 ### Modificato
