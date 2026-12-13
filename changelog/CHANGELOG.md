@@ -1,5 +1,40 @@
 # CHANGELOG
 
+## 2026-12-13 — Step 2.1: riassunto fail2ban per jail, salvato all'importazione
+
+### Aggiunto
+- `app/services/fail2ban_summary.rb`: legge il `fail2ban.log` e per ogni jail (in ordine di nome) conta i tentativi
+  di attacco (righe `Found`), gli IP distinti bannati (`Ban`) e sbannati (`Unban`) e trova l'IP più insistente.
+  Le righe `Restore Ban` e `already banned` non vengono contate.
+- **Tabella `jail_summaries`** (migration `20261213170624_create_jail_summaries.rb`, modello `JailSummary`):
+  una riga per jail per log con `name`, `attempts`, `banned`, `unbanned`, `top_ip`, `top_ip_attempts`;
+  indice univoco su `(log_mail_id, name)`, eliminazione a cascata col log.
+  Motivo: il riassunto viene calcolato una volta sola, all'arrivo della mail, e una tabella (invece di un campo
+  JSON) rende semplici le statistiche future per server, jail e periodo.
+- `LogMailImporter`: salva log e riassunto nella stessa transazione, quindi ogni nuova mail ha già il suo riassunto.
+- `LogMail#busiest_jail`: la jail con più tentativi di attacco.
+- Azione `LogMailsController#summary` (route `GET /log_mails/:id/summary`), `LogMailPolicy#summary?` (come `show?`)
+  e vista `app/views/log_mails/summary.html.erb`: legge il riassunto dal database e lo mostra nello stesso
+  Turbo Frame del dettaglio, sotto il record, con in evidenza la jail più attaccata; il bottone "Log completo"
+  passa al dettaglio.
+- Nell'elenco, nuova colonna con il bottone "Riassunto" in ogni riga.
+- `config/locales/it.yml`: testi del riassunto e descrizione in italiano della tipologia di attacco per le jail
+  fail2ban più comuni (`fail2ban.jails.*`); le jail sconosciute appaiono come "Tipologia non classificata".
+- Task `bin/rails log_mails:summarize`: calcola il riassunto dei log importati prima di questa modifica
+  (eseguito in sviluppo sul log n. 1). Documentato in `README.md`.
+- `DELATRIX.md`: specifica dello Step 2.1 (scritta dall'utente).
+
+### Test
+- Nuovi spec: `Fail2banSummary`, `JailSummary`, `LogMail#busiest_jail`, riassunto salvato da `LogMailImporter`,
+  azione e policy `summary`.
+- `spec/services/log_mail_fetcher_spec.rb`: report con dati non validi (resta non letto, motivo nel log di Rails)
+  e server IMAP irraggiungibile (errore propagato, nessun dato salvato).
+- `spec/tasks/log_mails_rake_spec.rb`: task `log_mails:fetch` e `log_mails:summarize`.
+- `spec/system/log_mails_spec.rb`: percorso completo con Capybara (elenco dalla barra di navigazione, ricerca,
+  dettaglio, riassunto, passaggio al log completo, niente "Elimina" per gli operatori).
+- Verifica con `bin/ci`: rubocop, bundler-audit, importmap audit e Brakeman (con `--exit-on-warn`) senza
+  segnalazioni; RSpec 119 esempi verdi, copertura righe e rami 100%.
+
 ## 2026-12-13 — Dettaglio log: "Chiudi" al posto di "Torna all'elenco"
 
 ### Modificato

@@ -1,5 +1,5 @@
 class LogMailsController < ApplicationController
-  before_action :set_log_mail, only: %i[show destroy]
+  before_action :set_log_mail, only: %i[show summary destroy]
 
   def index
     authorize LogMail
@@ -9,6 +9,10 @@ class LogMailsController < ApplicationController
   end
 
   def show; end
+
+  def summary
+    @jails = @log_mail.jail_summaries.by_name
+  end
 
   def destroy
     @log_mail.destroy!

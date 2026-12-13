@@ -2,6 +2,7 @@
 class LogMailPolicy < ApplicationPolicy
   def index? = true
   def show? = true
+  def summary? = show?
   def destroy? = user.admin?
 
   class Scope < ApplicationPolicy::Scope

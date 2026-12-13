@@ -91,6 +91,9 @@ bin/dev              # avvia Rails e il watcher di Tailwind su http://localhost:
 bin/rails log_mails:fetch   # scarica le mail non lette, salva gli allegati, le segna come lette e le sposta in log_letti
 ```
 
+Ogni log importato ha già il suo riassunto per jail fail2ban (tabella `jail_summaries`). Per i log importati prima
+che il riassunto esistesse: `bin/rails log_mails:summarize`.
+
 In produzione lo stesso lavoro gira ogni 15 minuti con `LogMailFetchJob` (`config/recurring.yml`).
 Le mail con un soggetto non riconosciuto restano non lette e vengono segnalate nel log di Rails.
 

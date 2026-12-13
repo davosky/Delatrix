@@ -4,11 +4,12 @@ RSpec.describe LogMailImporter do
   subject(:import) { described_class.call(mail) }
 
   let(:subject_line) { "fail2ban - 88.41.156.158 - multi.example.net - 13-12-2026: fail2ban.log" }
+  let(:attachment) { "2026-12-13 03:49:29,525 fail2ban.filter [982]: INFO    [sshd] Found 203.0.113.5 - x\n" }
   let(:mail) do
     Mail.new.tap do |m|
       m.subject = subject_line
       m.message_id = "<abc@example.test>"
-      m.add_file(filename: "fail2ban.log", content: "Ban 203.0.113.5\n")
+      m.add_file(filename: "fail2ban.log", content: attachment)
     end
   end
 
@@ -16,8 +17,13 @@ RSpec.describe LogMailImporter do
     it "salva IP, FQDN, data e allegato" do
       expect(import).to have_attributes(
         persisted?: true, server_ip: "88.41.156.158", server_fqdn: "multi.example.net",
-        log_date: Date.new(2026, 12, 13), content: "Ban 203.0.113.5\n", message_id: "abc@example.test"
+        log_date: Date.new(2026, 12, 13), content: attachment, message_id: "abc@example.test"
       )
+    end
+
+    it "salva il riassunto per jail" do
+      expect(import.jail_summaries.map { |jail| [ jail.name, jail.attempts, jail.top_ip ] })
+        .to eq([ [ "sshd", 1, "203.0.113.5" ] ])
     end
 
     it "assegna un codice log progressivo" do
@@ -55,8 +61,9 @@ RSpec.describe LogMailImporter do
   context "quando l'IP non è valido" do
     let(:subject_line) { "fail2ban - non-ip - multi.example.net - 13-12-2026: fail2ban.log" }
 
-    it "restituisce un log non salvato con l'errore" do
+    it "restituisce un log non salvato con l'errore, senza riassunto" do
       expect(import).to have_attributes(persisted?: false)
+      expect(JailSummary.count).to eq(0)
       expect(import.errors).to include(:server_ip)
     end
   end

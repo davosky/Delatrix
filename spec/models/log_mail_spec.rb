@@ -25,6 +25,21 @@ RSpec.describe LogMail do
     expect(build(:log_mail, message_id: "dup@example.test")).not_to be_valid
   end
 
+  describe "#busiest_jail" do
+    let(:log_mail) { create(:log_mail) }
+
+    it "restituisce la jail con più tentativi" do
+      create(:jail_summary, log_mail: log_mail, name: "sshd", attempts: 10)
+      create(:jail_summary, log_mail: log_mail, name: "recidive", attempts: 2)
+      expect(log_mail.busiest_jail.name).to eq("sshd")
+    end
+
+    it "restituisce nil se nessuna jail ha tentativi" do
+      create(:jail_summary, log_mail: log_mail, name: "recidive", attempts: 0)
+      expect(log_mail.busiest_jail).to be_nil
+    end
+  end
+
   it "ordina dal più recente" do
     old = create(:log_mail, log_date: Date.new(2026, 1, 1))
     recent = create(:log_mail, log_date: Date.new(2026, 12, 1))

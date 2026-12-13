@@ -1,4 +1,4 @@
-# Turns a log report email into a LogMail.
+# Turns a log report email into a LogMail, with its per-jail summary (JailSummary).
 # Subject format: "fail2ban - 88.41.156.158 - host.example.net - 13-12-2026: fail2ban.log"
 class LogMailImporter
   SUBJECT = /\A.+? - (?<ip>\S+) - (?<fqdn>\S+) - (?<date>\d{2}-\d{2}-\d{4})/
@@ -14,12 +14,20 @@ class LogMailImporter
     fields = SUBJECT.match(@mail.subject.to_s)
     return unless fields && content.present?
 
-    LogMail.find_by(message_id: @mail.message_id) || LogMail.create(attributes(fields))
+    LogMail.find_by(message_id: @mail.message_id) || create_log_mail(fields)
   rescue Date::Error
     nil
   end
 
   private
+
+  # Saves the LogMail and its jail summaries in one transaction.
+  def create_log_mail(fields)
+    log_mail = LogMail.new(attributes(fields))
+    log_mail.jail_summaries.build(Fail2banSummary.call(content).map(&:to_h))
+    log_mail.save
+    log_mail
+  end
 
   def attributes(fields)
     {

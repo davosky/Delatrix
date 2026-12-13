@@ -10,9 +10,24 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_13_160849) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_13_170624) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "jail_summaries", force: :cascade do |t|
+    t.bigint "log_mail_id", null: false
+    t.string "name", null: false
+    t.integer "attempts", default: 0, null: false
+    t.integer "banned", default: 0, null: false
+    t.integer "unbanned", default: 0, null: false
+    t.string "top_ip"
+    t.integer "top_ip_attempts", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["log_mail_id", "name"], name: "index_jail_summaries_on_log_mail_id_and_name", unique: true
+    t.index ["log_mail_id"], name: "index_jail_summaries_on_log_mail_id"
+    t.index ["name"], name: "index_jail_summaries_on_name"
+  end
 
   create_table "log_mails", force: :cascade do |t|
     t.integer "log_code", null: false
@@ -47,4 +62,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_160849) do
     t.index ["email"], name: "index_users_on_email", unique: true, where: "(email IS NOT NULL)"
     t.index ["role"], name: "index_users_on_role"
   end
+
+  add_foreign_key "jail_summaries", "log_mails", on_delete: :cascade
 end

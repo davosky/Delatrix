@@ -51,3 +51,18 @@ della casella descritta nel file .env
 1. Il soggetto della mail viene ricevuto nella forma seguente:
 "fail2ban - 88.41.156.158 - multi.cgil-fvg.net - 13-12-2026: fail2ban.log" da ndove ricavi IP, FQDN e Data
 2. L'allegato e in formato testo (fail2ban.log)
+
+## Step 2.1
+
+Crea una pagina summary.html.erb
+
+Ricava un riassunto dal file di log ed inserisci, ordinato per jail:
+
+- numero totale di tentativi di attacco
+- numero server bannati
+- numero server sbannati
+- indirizzo IP più insistente
+- tipologia del tentativo di attacco
+- jail con maggiori tentativi di attacco
+
+Inserisci un nuovo bottone con la dicitura "Riassunto" che apre la pagina summary nello steso frame turbo dove comlpaiono i log.

@@ -2,7 +2,9 @@ Rails.application.routes.draw do
   # No self sign-up: users are managed by admins through Administrate (/admin).
   devise_for :users, skip: :registrations
 
-  resources :log_mails, only: %i[index show destroy]
+  resources :log_mails, only: %i[index show destroy] do
+    get :summary, on: :member
+  end
 
   namespace :admin do
     resources :users

@@ -50,6 +50,34 @@ RSpec.describe LogMailFetcher do
     expect(imap).not_to have_received(:create)
   end
 
+  context "quando un report ha dati non validi" do
+    let(:other) do
+      Mail.new.tap do |m|
+        m.subject = "fail2ban - non-ip - multi.example.net - 13-12-2026: fail2ban.log"
+        m.message_id = "<bad@example.test>"
+        m.add_file(filename: "fail2ban.log", content: "Ban 203.0.113.5\n")
+      end
+    end
+
+    it "lo lascia non letto nella posta in arrivo e registra il motivo" do
+      allow(Rails.logger).to receive(:warn)
+      described_class.call
+      expect(imap).not_to have_received(:uid_move).with(2, any_args)
+      expect(Rails.logger).to have_received(:warn).with(/UID 2 skipped: .*IP/)
+    end
+  end
+
+  context "quando il server IMAP non risponde" do
+    before do
+      allow(Net::IMAP).to receive(:new).and_raise(Errno::ECONNREFUSED)
+    end
+
+    it "propaga l'errore senza salvare nulla" do
+      expect { described_class.call }.to raise_error(Errno::ECONNREFUSED)
+      expect(LogMail.count).to eq(0)
+    end
+  end
+
   it "chiude la connessione" do
     described_class.call
     expect(imap).to have_received(:disconnect)

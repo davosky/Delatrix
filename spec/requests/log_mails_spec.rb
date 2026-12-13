@@ -61,6 +61,18 @@ RSpec.describe "LogMails" do
       expect(response.body).to include(%(<turbo-frame id="#{frame}">), "Ban 203.0.113.5")
     end
 
+    it "mostra il riassunto per jail nel frame del record" do
+      frame = "detail_log_mail_#{log_mail.id}"
+      create(:jail_summary, log_mail: log_mail, name: "sshd", top_ip: "203.0.113.99")
+      get summary_log_mail_path(log_mail), headers: { "Turbo-Frame" => frame }
+      expect(response.body).to include(%(<turbo-frame id="#{frame}">), I18n.t("fail2ban.jails.sshd"), "203.0.113.99")
+    end
+
+    it "mette il bottone Riassunto in ogni riga" do
+      get log_mails_path
+      expect(response.body).to include(summary_log_mail_path(log_mail), I18n.t("log_mails.index.summary"))
+    end
+
     it "mostra il dettaglio con il contenuto" do
       get log_mail_path(log_mail)
       expect(response.body).to include("Ban 203.0.113.5")

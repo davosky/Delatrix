@@ -39,6 +39,7 @@
                 <th><%= LogMail.human_attribute_name(:log_date) %></th>
                 <th><%= LogMail.human_attribute_name(:server_fqdn) %></th>
                 <th><%= LogMail.human_attribute_name(:server_ip) %></th>
+                <th><span class="sr-only"><%= t(".summary") %></span></th>
               </tr>
             </thead>
             <tbody>
@@ -51,10 +52,12 @@
                   <td><%= l(log_mail.log_date) %></td>
                   <td><%= log_mail.server_fqdn %></td>
                   <td><%= log_mail.server_ip %></td>
+                  <td><%= link_to t(".summary"), summary_log_mail_path(log_mail), class: "btn btn-sm btn-secondary w-full",
+                        data: { turbo_frame: dom_id(log_mail, :detail) } %></td>
                 </tr>
                 <%# Filled by show.html.erb when the log code is clicked; hidden while empty. %>
                 <tr class="<%= stripe %> has-[turbo-frame:empty]:hidden">
-                  <td colspan="4"><%= turbo_frame_tag dom_id(log_mail, :detail) %></td>
+                  <td colspan="5"><%= turbo_frame_tag dom_id(log_mail, :detail) %></td>
                 </tr>
               <% end %>
             </tbody>

@@ -15,7 +15,7 @@ RSpec.describe LogMailPolicy do
     subject(:policy) { described_class.new(build(:user), log_mail) }
 
     it "può vedere i log" do
-      expect([ policy.index?, policy.show? ]).to all(be(true))
+      expect([ policy.index?, policy.show?, policy.summary? ]).to all(be(true))
     end
 
     it "non può eliminare, creare o modificare i log" do

@@ -45,6 +45,7 @@ it:
       empty: Nessun log trovato.
       search: Cerca
       reset: Azzera
+      summary: Riassunto
       previous: Precedenti
       next: Successivi
     show:
@@ -52,8 +53,42 @@ it:
       back: Chiudi
       destroy: Elimina
       confirm_destroy: Eliminare questo log?
+    summary:
+      title: Riassunto log n. %{code}
+      full_log: Log completo
+      empty: Nessun evento fail2ban trovato in questo log.
+      busiest: "Jail con più tentativi di attacco: %{jail} (%{count})"
+      jail: Jail
+      attack_type: Tipologia di attacco
+      attempts: Tentativi
+      banned: IP bannati
+      unbanned: IP sbannati
+      top_ip: IP più insistente
+      top_ip_value: "%{ip} (%{count} tentativi)"
     destroy:
       destroyed: Log eliminato.
+  fail2ban:
+    unknown_jail: Tipologia non classificata
+    jails:
+      sshd: "Accesso SSH: tentativi di login con password errata (forza bruta)"
+      recidive: "Recidivi: IP già bannati più volte da altre jail"
+      apache-auth: "Web (Apache): autenticazione HTTP fallita"
+      apache-badbots: "Web (Apache): bot e scanner malevoli"
+      apache-botsearch: "Web (Apache): ricerca di pagine vulnerabili inesistenti"
+      apache-cgi-traversal: "Web (Apache): attraversamento di cartelle tramite CGI (path traversal)"
+      apache-noscript: "Web (Apache): richieste di script non presenti"
+      apache-overflows: "Web (Apache): richieste troppo lunghe (overflow)"
+      apache-shellshock: "Web (Apache): attacco Shellshock"
+      nginx-http-auth: "Web (Nginx): autenticazione HTTP fallita"
+      nginx-botsearch: "Web (Nginx): ricerca di pagine vulnerabili inesistenti"
+      php-url-fopen: "Web (PHP): inclusione di file remoti"
+      postfix: "Posta (Postfix): uso abusivo del server SMTP"
+      postfix-sasl: "Posta (Postfix): login SMTP con password errata"
+      dovecot: "Posta (Dovecot): login IMAP/POP3 con password errata"
+      named-refused: "DNS (BIND): richieste rifiutate"
+      vsftpd: "FTP (vsftpd): login con password errata"
+      proftpd: "FTP (ProFTPD): login con password errata"
+      pure-ftpd: "FTP (Pure-FTPd): login con password errata"
   welcome:
     index:
       title: Benvenuto
