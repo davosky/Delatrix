@@ -49,7 +49,7 @@ it:
       next: Successivi
     show:
       title: Log n. %{code}
-      back: Torna all'elenco
+      back: Chiudi
       destroy: Elimina
       confirm_destroy: Eliminare questo log?
     destroy:

@@ -4,7 +4,7 @@
     <div class="card-body">
       <div class="card-actions justify-between">
         <%= link_to log_mails_path, class: "btn btn-sm btn-info", data: { turbo_frame: "_top" } do %>
-          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> <%= t(".back") %>
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i> <%= t(".back") %>
         <% end %>
         <% if policy(@log_mail).destroy? %>
           <%= button_to @log_mail, method: :delete, class: "btn btn-sm btn-error",

@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-13 — Dettaglio log: "Chiudi" al posto di "Torna all'elenco"
+
+### Modificato
+- `config/locales/it.yml` (`log_mails.show.back`): testo "Chiudi"; `app/views/log_mails/show.html.erb`: icona
+  `fa-xmark` al posto della freccia. Richiesta dell'utente: il dettaglio ora si apre sotto il record.
+
 ## 2026-12-13 — Dettaglio log sotto il record
 
 ### Modificato
