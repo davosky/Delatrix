@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-13 — Dettaglio log: pulsanti in alto
+
+### Modificato
+- `app/views/log_mails/show.html.erb`: "Torna all'elenco" ed "Elimina" spostati sopra il titolo, tolti dal fondo.
+  Richiesta dell'utente.
+
 ## 2026-12-13 — Elenco e dettaglio dei log con Turbo Frame
 
 ### Modificato
