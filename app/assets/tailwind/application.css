@@ -6,7 +6,74 @@
 }
 
 
+/* Barlow Condensed, self-hosted (app/assets/fonts, SIL OFL 1.1, latin subset): no external font CDN. */
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("barlow-condensed-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("barlow-condensed-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("barlow-condensed-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("barlow-condensed-700.woff2") format("woff2");
+}
+
+@theme {
+  --font-sans: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
+}
+
+
 /* Base text size +10%: everything is in rem, so the whole UI scales. */
 html {
   font-size: 110%;
+}
+
+/* Text, buttons, cards and headings +26.5% (+15%, then +10%); small labels (text-sm) keep their size.
+   Unlayered rules win over daisyUI's layered ones. Change --text-scale to resize them all. */
+:root {
+  --text-scale: 1.265;
+}
+
+body {
+  font-size: calc(1rem * var(--text-scale));
+}
+
+.table {
+  font-size: calc(0.875rem * var(--text-scale));
+}
+
+.btn {
+  font-size: calc(var(--fontsize, 0.875rem) * var(--text-scale));
+}
+
+.card-body {
+  font-size: calc(var(--card-fs, 0.875rem) * var(--text-scale));
+}
+
+/* Headings get their size from text-* utilities, which read these theme variables: scale them here. */
+:is(h1, h2, h3, h4, h5, h6) {
+  --text-lg: calc(1.125rem * var(--text-scale));
+  --text-xl: calc(1.25rem * var(--text-scale));
+  --text-2xl: calc(1.5rem * var(--text-scale));
+  --text-3xl: calc(1.875rem * var(--text-scale));
+  --text-4xl: calc(2.25rem * var(--text-scale));
+  --cardtitle-fs: calc(1.125rem * var(--text-scale));
 }

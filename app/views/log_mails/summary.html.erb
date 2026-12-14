@@ -16,7 +16,7 @@
         <p class="opacity-70"><%= t(".empty") %></p>
       <% else %>
         <% if (busiest = @log_mail.busiest_jail) %>
-          <div role="alert" class="alert text-warning">
+          <div role="alert" class="alert text-warning text-xl">
             <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
             <span><%= t(".busiest", jail: busiest.name, count: busiest.attempts)%></span>
           </div>
@@ -24,7 +24,7 @@
         <div class="overflow-x-auto">
           <table class="table table-zebra">
             <thead>
-              <tr>
+              <tr class="text-info">
                 <th><%= t(".jail") %></th>
                 <th><%= t(".attack_type") %></th>
                 <th class="text-right"><%= t(".attempts") %></th>

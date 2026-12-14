@@ -1,5 +1,30 @@
 # CHANGELOG
 
+## 2026-12-14 — Font Barlow Condensed per tutta l'applicazione
+
+### Aggiunto
+- `app/assets/fonts/`: Barlow Condensed in formato woff2 (pesi 400, 500, 600, 700, sottoinsieme latino) con la
+  licenza `OFL.txt` (SIL Open Font License 1.1). I file sono scaricati e serviti dall'applicazione stessa:
+  nessun collegamento a Google Fonts o ad altre CDN.
+- `app/assets/tailwind/application.css`: `@font-face` per i quattro pesi e `--font-sans` impostato su
+  Barlow Condensed nel `@theme` di Tailwind, quindi tutta l'interfaccia (daisyUI compresa) usa il nuovo font.
+  Propshaft trasforma gli `url()` in percorsi con digest.
+
+### Modificato
+- `app/assets/tailwind/application.css`: testo normale e bottoni ingranditi del 15% e poi di un
+  altro 10% (×1,265: `body` 1.265rem, testo delle tabelle e `.btn` ×1.265, anche per `btn-sm`).
+  Stesso aumento per il testo delle card (`.card-body`) e per i titoli `h1`–`h6`: i titoli prendono la dimensione
+  dalle classi `text-*`, quindi dentro i titoli vengono ridefinite le variabili di tema `--text-lg`…`--text-4xl`
+  e `--cardtitle-fs`. Il fattore è uno solo, `--text-scale` in `:root`. Titoli ed etichette piccole (`text-sm`) restano invariati.
+  Regole fuori dai layer, così prevalgono su quelle di daisyUI senza `!important`.
+
+- `app/views/log_mails/summary.html.erb`: avviso della jail più attaccata in `text-xl` e intestazioni della tabella
+  in `text-info` (classe sulla riga `<tr>` di `<thead>`, ereditata da tutte le colonne).
+
+### Nota
+- Il server di sviluppo va riavviato dopo l'aggiunta di una nuova cartella in `app/assets`, altrimenti Propshaft
+  non la vede e i font non si caricano.
+
 ## 2026-12-14 — Log con IP sconosciuto e scarico di tutta la posta in arrivo
 
 ### Problema
