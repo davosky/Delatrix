@@ -4,6 +4,9 @@
     <h1 class="card-title text-2xl">
       <%= image_tag("log/log_logo.svg", size: "74x74", alt: "log_logo") %>
       <%= t(".title") %>
+      <%= button_to fetch_log_mails_path, class: "btn btn-sm btn-outline btn-accent", form_class: "ml-auto" do %>
+        <i class="fa-solid fa-download" aria-hidden="true"></i> <%= t(".fetch") %>
+      <% end %>
     </h1>
     <hr class="my-3"/>
     <%= search_form_for @q, html: { class: "flex flex-wrap items-end gap-2", role: "search",
@@ -20,10 +23,10 @@
         <span class="text-sm opacity-70"><%= LogMail.human_attribute_name(:server_fqdn) %></span>
         <%= f.search_field :server_fqdn_cont, class: "input input-sm", placeholder: "server.example.net" %>
       </label>
-      <button type="submit" class="btn btn-sm btn-primary">
+      <button type="submit" class="btn btn-sm btn-outline btn-primary">
         <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> <%= t(".search") %>
       </button>
-      <%= link_to t(".reset"), log_mails_path, class: "btn btn-sm btn-ghost",
+      <%= link_to t(".reset"), log_mails_path, class: "btn btn-sm btn btn-ghost",
             data: { turbo_frame: "log_mails_table", turbo_action: "advance" } %>
     <% end %>
     <hr class="my-5"/>
@@ -47,12 +50,12 @@
                 <%# Zebra stripes by hand: the detail rows would break table-zebra's nth-child count. %>
                 <% stripe = "bg-base-200" if index.odd? %>
                 <tr class="<%= stripe %>">
-                  <td><%= link_to log_mail.log_code, log_mail, class: "btn btn-sm btn-primary w-full",
+                  <td><%= link_to log_mail.log_code, log_mail, class: "btn btn-sm btn-outline btn-primary w-full",
                         data: { turbo_frame: dom_id(log_mail, :detail) } %></td>
                   <td><%= l(log_mail.log_date) %></td>
                   <td><%= log_mail.server_fqdn %></td>
-                  <td><%= log_mail.server_ip %></td>
-                  <td><%= link_to t(".summary"), summary_log_mail_path(log_mail), class: "btn btn-sm btn-secondary w-full",
+                  <td><%= log_mail.server_ip || t("log_mails.unknown_ip") %></td>
+                  <td><%= link_to t(".summary"), summary_log_mail_path(log_mail), class: "btn btn-sm btn-outline btn-secondary w-full",
                         data: { turbo_frame: dom_id(log_mail, :detail) } %></td>
                 </tr>
                 <%# Filled by show.html.erb when the log code is clicked; hidden while empty. %>

@@ -1,5 +1,48 @@
 # CHANGELOG
 
+## 2026-12-14 — Log con IP sconosciuto e scarico di tutta la posta in arrivo
+
+### Problema
+- Due mail di oggi (multi.cgil-fvg.net e multi.cgilts.it) non venivano importate: nell'oggetto, al posto dell'IP,
+  lo script dei server scrive `ip-sconosciuto` e la validazione dell'IP faceva fallire il salvataggio.
+- `LogMailFetcher` cercava solo i messaggi non letti (`UNSEEN`): una mail aperta da un client di posta
+  restava per sempre in INBOX senza essere importata.
+
+### Modificato
+- Migration `20261214091310_make_log_mails_server_ip_optional.rb`: `log_mails.server_ip` diventa facoltativo
+  (reversibile con `change_column_null`).
+- `LogMail`: l'IP non è più obbligatorio; se presente deve essere un indirizzo valido.
+- `LogMailImporter#ip_address`: se nell'oggetto non c'è un IP valido (es. `ip-sconosciuto`) il log viene salvato
+  con IP vuoto, invece di essere scartato.
+- `LogMailFetcher`: scarica **tutti** i messaggi di INBOX (`ALL`), letti o non letti; quelli importati vengono
+  segnati come letti e spostati in `log_letti`, gli altri restano in INBOX e vengono ritentati.
+  Vale sia per il job periodico sia per il bottone "Scarica log" (usano lo stesso job).
+- Elenco e dettaglio dei log: l'IP mancante appare come "sconosciuto" (`log_mails.unknown_ip`).
+
+### Verificato
+- Scarico reale in sviluppo: importati i log n. 3 e 4 (IP sconosciuto, con riassunto), INBOX vuota,
+  4 messaggi in `log_letti`.
+
+### Test
+- Spec aggiornati: log senza IP valido (modello e importer), ricerca `ALL` nel fetcher, report non valido
+  per un altro motivo che resta in INBOX.
+
+## 2026-12-14 — Bottone per scaricare i log manualmente
+
+### Aggiunto
+- Pagina "Log ricevuti": bottone "Scarica log" nell'intestazione, per avviare lo scarico della casella senza
+  aspettare il job periodico (ogni 15 minuti in produzione).
+  Il bottone è allineato a destra con `form_class: "ml-auto"`: `button_to` lo racchiude in un `<form>`, quindi
+  l'allineamento va dato al form e non al bottone.
+- Azione `LogMailsController#fetch` (route `POST /log_mails/fetch`): accoda `LogMailFetchJob` e torna all'elenco
+  con un avviso. Il job gira in background perché la connessione IMAP può essere lenta; i nuovi log
+  compaiono ricaricando la pagina.
+- `LogMailPolicy#fetch?`: consentito a ogni utente autenticato (lo scarico non modifica né elimina dati).
+- `config/locales/it.yml`: testo del bottone e messaggio di avvio.
+
+### Test
+- Request spec: bottone presente, job accodato, nessun accodamento senza login. Policy spec: `fetch?`.
+
 ## 2026-12-13 — Step 2.1: riassunto fail2ban per jail, salvato all'importazione
 
 ### Aggiunto

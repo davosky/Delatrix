@@ -21,7 +21,7 @@
         <dt class="opacity-70"><%= LogMail.human_attribute_name(:server_fqdn) %></dt>
         <dd><%= @log_mail.server_fqdn %></dd>
         <dt class="opacity-70"><%= LogMail.human_attribute_name(:server_ip) %></dt>
-        <dd><%= @log_mail.server_ip %></dd>
+        <dd><%= @log_mail.server_ip || t("log_mails.unknown_ip") %></dd>
       </dl>
       <pre class="bg-base-200 rounded-box p-4 max-h-[70vh] overflow-auto text-sm"><%= @log_mail.content %></pre>
     </div>

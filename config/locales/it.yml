@@ -40,6 +40,7 @@ it:
     sign_out: Esci
     log_mails: Log
   log_mails:
+    unknown_ip: sconosciuto
     index:
       title: Log ricevuti
       empty: Nessun log trovato.
@@ -48,6 +49,7 @@ it:
       summary: Riassunto
       previous: Precedenti
       next: Successivi
+      fetch: Scarica log
     show:
       title: Log n. %{code}
       back: Chiudi
@@ -65,6 +67,8 @@ it:
       unbanned: IP sbannati
       top_ip: IP più insistente
       top_ip_value: "%{ip} (%{count} tentativi)"
+    fetch:
+      started: Scarico dei log avviato. Aggiorna la pagina tra qualche istante per vedere i nuovi log.
     destroy:
       destroyed: Log eliminato.
   fail2ban:

@@ -13,11 +13,15 @@ RSpec.describe LogMail do
     expect(build(:log_mail, server_ip: "server.example.test")).not_to be_valid
   end
 
+  it "accetta un log senza IP" do
+    expect(build(:log_mail, server_ip: nil)).to be_valid
+  end
+
   it "richiede i campi obbligatori" do
     log_mail = described_class.new
     expect(log_mail).not_to be_valid
     expect(log_mail.errors.attribute_names)
-      .to include(:log_code, :server_fqdn, :server_ip, :log_date, :content, :message_id)
+      .to include(:log_code, :server_fqdn, :log_date, :content, :message_id)
   end
 
   it "non accetta due volte lo stesso Message-ID" do

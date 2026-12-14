@@ -1,8 +1,9 @@
-# Log mails arrive by email: every signed-in user reads them, only admins delete them.
+# Log mails arrive by email: every signed-in user reads them and can start a fetch, only admins delete them.
 class LogMailPolicy < ApplicationPolicy
   def index? = true
   def show? = true
   def summary? = show?
+  def fetch? = true
   def destroy? = user.admin?
 
   class Scope < ApplicationPolicy::Scope

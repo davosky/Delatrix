@@ -14,6 +14,13 @@ class LogMailsController < ApplicationController
     @jails = @log_mail.jail_summaries.by_name
   end
 
+  # Starts the mailbox download now instead of waiting for the recurring job.
+  def fetch
+    authorize LogMail
+    LogMailFetchJob.perform_later
+    redirect_to log_mails_path, notice: t(".started"), status: :see_other
+  end
+
   def destroy
     @log_mail.destroy!
     redirect_to log_mails_path, notice: t(".destroyed"), status: :see_other

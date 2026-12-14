@@ -3,10 +3,10 @@
   <section class="card bg-base-100 shadow-sm">
     <div class="card-body">
       <div class="card-actions justify-between">
-        <%= link_to log_mails_path, class: "btn btn-sm btn-info", data: { turbo_frame: "_top" } do %>
+        <%= link_to log_mails_path, class: "btn btn-sm btn-outline btn-info", data: { turbo_frame: "_top" } do %>
           <i class="fa-solid fa-xmark" aria-hidden="true"></i> <%= t("log_mails.show.back") %>
         <% end %>
-        <%= link_to @log_mail, class: "btn btn-sm" do %>
+        <%= link_to @log_mail, class: "btn btn-outline btn-sm" do %>
           <i class="fa-solid fa-file-lines" aria-hidden="true"></i> <%= t(".full_log") %>
         <% end %>
       </div>
@@ -16,9 +16,9 @@
         <p class="opacity-70"><%= t(".empty") %></p>
       <% else %>
         <% if (busiest = @log_mail.busiest_jail) %>
-          <div role="alert" class="alert alert-warning">
+          <div role="alert" class="alert text-warning">
             <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
-            <span><%= t(".busiest", jail: busiest.name, count: busiest.attempts) %></span>
+            <span><%= t(".busiest", jail: busiest.name, count: busiest.attempts)%></span>
           </div>
         <% end %>
         <div class="overflow-x-auto">

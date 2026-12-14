@@ -1,7 +1,8 @@
 require "net/imap"
 
-# Downloads unread log report emails from the IMAP mailbox configured in .env (LOGMAIL_*)
+# Downloads every log report email in the INBOX of the IMAP mailbox configured in .env (LOGMAIL_*)
 # and, once saved, marks each one as read and moves it to the DONE_FOLDER mailbox.
+# Read or unread does not matter: a mail opened in a mail client is imported too.
 class LogMailFetcher
   DONE_FOLDER = "log_letti".freeze
 
@@ -11,7 +12,7 @@ class LogMailFetcher
     imap = connect
     imap.create(DONE_FOLDER) unless imap.list("", DONE_FOLDER)
     imap.select("INBOX")
-    imap.uid_search([ "UNSEEN" ]).each { |uid| import(imap, uid) }
+    imap.uid_search([ "ALL" ]).each { |uid| import(imap, uid) }
   ensure
     imap&.disconnect
   end
@@ -26,7 +27,7 @@ class LogMailFetcher
     imap
   end
 
-  # Mails that fail stay unread, so they are retried on the next run.
+  # Mails that fail stay in the INBOX, so they are retried on the next run.
   def import(imap, uid)
     raw = imap.uid_fetch(uid, "BODY.PEEK[]").first.attr["BODY[]"]
     log_mail = LogMailImporter.call(Mail.new(raw))

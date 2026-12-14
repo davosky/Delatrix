@@ -58,13 +58,23 @@ RSpec.describe LogMailImporter do
     it { is_expected.to be_nil }
   end
 
-  context "quando l'IP non è valido" do
-    let(:subject_line) { "fail2ban - non-ip - multi.example.net - 13-12-2026: fail2ban.log" }
+  context "quando l'IP è sconosciuto" do
+    let(:subject_line) { "fail2ban - ip-sconosciuto - multi.example.net - 13-12-2026: fail2ban.log" }
+
+    it "salva il log senza IP, con il riassunto" do
+      expect(import).to have_attributes(persisted?: true, server_ip: nil, server_fqdn: "multi.example.net")
+      expect(JailSummary.count).to be_positive
+    end
+  end
+
+  context "quando un dato non è valido" do
+    before { create(:log_mail, message_id: "other@example.test", log_code: 1) }
 
     it "restituisce un log non salvato con l'errore, senza riassunto" do
+      allow(LogMail).to receive(:maximum).and_return(0)
       expect(import).to have_attributes(persisted?: false)
+      expect(import.errors).to include(:log_code)
       expect(JailSummary.count).to eq(0)
-      expect(import.errors).to include(:server_ip)
     end
   end
 end

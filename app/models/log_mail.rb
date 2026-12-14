@@ -6,8 +6,8 @@ class LogMail < ApplicationRecord
 
   validates :log_code, presence: true, uniqueness: true
   validates :server_fqdn, presence: true
-  validates :server_ip, presence: true
-  validate :server_ip_must_be_an_ip_address
+  # No IP when the sending server could not detect it (subject "ip-sconosciuto").
+  validate :server_ip_must_be_an_ip_address, if: :server_ip?
   validates :log_date, presence: true
   validates :content, presence: true
   validates :message_id, presence: true, uniqueness: true
@@ -24,7 +24,7 @@ class LogMail < ApplicationRecord
   private
 
   def server_ip_must_be_an_ip_address
-    IPAddr.new(server_ip.to_s)
+    IPAddr.new(server_ip)
   rescue IPAddr::InvalidAddressError
     errors.add(:server_ip, :invalid)
   end

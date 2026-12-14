@@ -9,6 +9,11 @@ RSpec.describe "LogMails" do
       get log_mails_path
       expect(response).to redirect_to(new_user_session_path)
     end
+
+    it "non avvia lo scarico dei log" do
+      expect { post fetch_log_mails_path }.not_to have_enqueued_job(LogMailFetchJob)
+      expect(response).to redirect_to(new_user_session_path)
+    end
   end
 
   context "quando l'utente è operatore" do
@@ -77,6 +82,16 @@ RSpec.describe "LogMails" do
       get log_mail_path(log_mail)
       expect(response.body).to include("Ban 203.0.113.5")
       expect(response.body).not_to include(I18n.t("log_mails.show.destroy"))
+    end
+
+    it "mette il bottone per scaricare i log" do
+      get log_mails_path
+      expect(response.body).to include(fetch_log_mails_path, I18n.t("log_mails.index.fetch"))
+    end
+
+    it "avvia lo scarico dei log in background" do
+      expect { post fetch_log_mails_path }.to have_enqueued_job(LogMailFetchJob)
+      expect(response).to redirect_to(log_mails_path)
     end
 
     it "non può eliminare un log" do

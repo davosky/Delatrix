@@ -31,11 +31,19 @@ class LogMailImporter
 
   def attributes(fields)
     {
-      message_id: @mail.message_id, server_ip: fields[:ip], server_fqdn: fields[:fqdn],
+      message_id: @mail.message_id, server_ip: ip_address(fields[:ip]), server_fqdn: fields[:fqdn],
       log_date: Date.strptime(fields[:date], "%d-%m-%Y"), content: content,
       # ponytail: max+1 is racy, fine while one fetcher runs at a time; the unique index catches collisions
       log_code: LogMail.maximum(:log_code).to_i + 1
     }
+  end
+
+  # Nil when the subject carries no IP, e.g. "ip-sconosciuto" from a server that could not detect it.
+  def ip_address(text)
+    IPAddr.new(text)
+    text
+  rescue IPAddr::InvalidAddressError
+    nil
   end
 
   # All attachments as UTF-8 text; PostgreSQL text columns reject NUL bytes.
