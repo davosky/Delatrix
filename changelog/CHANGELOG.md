@@ -51,6 +51,7 @@
 ### Test
 - Spec aggiornati: log senza IP valido (modello e importer), ricerca `ALL` nel fetcher, report non valido
   per un altro motivo che resta in INBOX.
+- Request spec: "sconosciuto" mostrato nell'elenco e nel dettaglio quando l'IP manca.
 
 ## 2026-12-14 — Bottone per scaricare i log manualmente
 

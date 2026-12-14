@@ -84,6 +84,17 @@ RSpec.describe "LogMails" do
       expect(response.body).not_to include(I18n.t("log_mails.show.destroy"))
     end
 
+    context "quando l'IP del server è sconosciuto" do
+      let!(:log_mail) { create(:log_mail, server_ip: nil) }
+
+      it "lo indica nell'elenco e nel dettaglio" do
+        get log_mails_path
+        expect(response.body).to include(I18n.t("log_mails.unknown_ip"))
+        get log_mail_path(log_mail)
+        expect(response.body).to include(I18n.t("log_mails.unknown_ip"))
+      end
+    end
+
     it "mette il bottone per scaricare i log" do
       get log_mails_path
       expect(response.body).to include(fetch_log_mails_path, I18n.t("log_mails.index.fetch"))
