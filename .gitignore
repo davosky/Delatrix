@@ -42,3 +42,6 @@
 /graphify-out/
 
 .claude/handoff/
+
+# Local design requests and mockups: they contain real names, servers and IPs.
+/requests/
