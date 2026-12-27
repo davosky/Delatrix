@@ -4,6 +4,7 @@
 
 - `app/views/log_mails/index.html.erb`: etichette, campi e pulsanti della ricerca hanno la stessa dimensione
   dell'elenco dei log (`text-ui`), per renderli più leggibili.
+- Stessa pagina: linea `<hr>` di colore primario tra la ricerca e l'elenco, per separare le due sezioni.
 
 ## 2026-12-27 — Aggiornamento di sicurezza della gem crass
 
