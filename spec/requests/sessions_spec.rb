@@ -20,6 +20,11 @@ RSpec.describe "Sessions" do
       expect(response.body).not_to include(I18n.t("devise.failure.unauthenticated"))
     end
 
+    it "non offre la casella Ricordami" do
+      get new_user_session_path
+      expect(response.body).not_to include("remember_me")
+    end
+
     it "non offre link di registrazione o recupero password" do
       get new_user_session_path
       expect(response.body).not_to include("sign_up", "password/new")

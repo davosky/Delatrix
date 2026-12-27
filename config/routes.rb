@@ -5,6 +5,7 @@ Rails.application.routes.draw do
   resources :log_mails, only: %i[index show destroy] do
     get :summary, on: :member
     post :fetch, on: :collection
+    get :fetch_status, on: :collection
   end
 
   namespace :admin do

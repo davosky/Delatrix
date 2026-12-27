@@ -4,6 +4,7 @@ class LogMailPolicy < ApplicationPolicy
   def show? = true
   def summary? = show?
   def fetch? = true
+  def fetch_status? = fetch?
   def destroy? = user.admin?
 
   class Scope < ApplicationPolicy::Scope

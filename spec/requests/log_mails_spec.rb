@@ -10,6 +10,11 @@ RSpec.describe "LogMails" do
       expect(response).to redirect_to(new_user_session_path)
     end
 
+    it "non comunica lo stato dello scarico" do
+      get fetch_status_log_mails_path(job_id: "abc"), as: :json
+      expect(response).to have_http_status(:unauthorized)
+    end
+
     it "non avvia lo scarico dei log" do
       expect { post fetch_log_mails_path }.not_to have_enqueued_job(LogMailFetchJob)
       expect(response).to redirect_to(new_user_session_path)
@@ -100,6 +105,37 @@ RSpec.describe "LogMails" do
     it "avvia lo scarico dei log in background" do
       expect { post fetch_log_mails_path }.to have_enqueued_job(LogMailFetchJob)
       expect(response).to redirect_to(log_mails_path)
+    end
+
+    it "dopo l'avvio segue lo scarico, solo fino al caricamento successivo" do
+      post fetch_log_mails_path
+      follow_redirect!
+      expect(response.body).to include('data-controller="fetch-status"', fetch_status_log_mails_path)
+      get log_mails_path
+      expect(response.body).not_to include('data-controller="fetch-status"')
+    end
+
+    %w[running done failed].each do |status|
+      it "comunica lo stato dello scarico: #{status}" do
+        allow(LogMailFetchJob).to receive(:status).with("abc").and_return(status)
+        get fetch_status_log_mails_path(job_id: "abc")
+        expect(response.parsed_body).to eq("status" => status, "message" => I18n.t!("log_mails.fetch_status.#{status}"))
+      end
+    end
+
+    it "rifiuta la richiesta di stato senza l'id dello scarico" do
+      get fetch_status_log_mails_path
+      expect(response).to have_http_status(:bad_request)
+    end
+
+    it "avvisa quando il riassunto non ha eventi" do
+      get summary_log_mail_path(log_mail)
+      expect(response.body).to include(I18n.t("log_mails.summary.empty"))
+    end
+
+    it "avvisa quando la ricerca non trova log" do
+      get log_mails_path, params: { q: { server_fqdn_cont: "inesistente" } }
+      expect(response.body).to include(I18n.t("log_mails.index.empty"))
     end
 
     it "non può eliminare un log" do

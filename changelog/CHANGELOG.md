@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## 2026-12-27 — "Scarica log" aggiorna l'elenco da solo
+
+Motivo: dopo lo scarico bisognava ricaricare la pagina a mano per vedere i nuovi log.
+
+- `LogMailFetchJob`: a fine lavoro salva l'esito (completato o fallito) in `Rails.cache` per 10 minuti.
+- `LogMailsController#fetch_status` (GET `/log_mails/fetch_status`): restituisce l'esito in JSON, solo agli utenti autenticati.
+- `fetch_status_controller.js`: chiede l'esito ogni 2 secondi, per circa 2 minuti al massimo, poi ricarica solo l'elenco.
+  Filtri e pannello aperto restano come sono. Niente Action Cable: Apache + Passenger non gestisce le WebSocket.
+- Durante lo scarico la pagina mostra "Scarico dei log in corso…", poi l'esito, anche in caso di errore.
+- Test: esito del job, risposta JSON per ogni stato, richiesta senza id, accesso negato senza login. Aggiunti anche:
+  riassunto senza eventi, ricerca senza risultati, Elimina dal pannello, login senza "Ricordami".
+
 ## 2026-12-27 — Cartella requests/ esclusa da git
 
 - `.gitignore`: aggiunta `/requests/`, perché i mockup contengono dati reali che non devono finire nel repository.

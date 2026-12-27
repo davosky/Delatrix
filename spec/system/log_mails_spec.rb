@@ -43,4 +43,11 @@ RSpec.describe "Consultazione dei log" do
     click_link web.log_code.to_s
     expect(page).to have_no_button(I18n.t("log_mails.show.destroy"))
   end
+
+  it "permette a un amministratore di eliminare un log dal pannello" do
+    sign_in create(:user, :admin)
+    click_link web.log_code.to_s
+    click_button I18n.t("log_mails.show.destroy")
+    expect(page).to have_content(I18n.t("log_mails.destroy.destroyed")).and have_no_content("web1.example.test")
+  end
 end

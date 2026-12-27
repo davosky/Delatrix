@@ -1,4 +1,12 @@
 <% content_for :title, t(".title") %>
+<% if flash[:fetch_job_id] %>
+  <div class="alert mb-6 transition-opacity duration-500" role="status" data-controller="fetch-status"
+       data-fetch-status-url-value="<%= fetch_status_log_mails_path(job_id: flash[:fetch_job_id]) %>"
+       data-fetch-status-unknown-value="<%= t("log_mails.fetch_status.unknown") %>">
+    <span class="loading loading-spinner" aria-hidden="true" data-fetch-status-target="spinner"></span>
+    <span data-fetch-status-target="message"><%= t("log_mails.fetch_status.running") %></span>
+  </div>
+<% end %>
 <header class="flex flex-wrap items-center gap-3 border-b-2 border-base-content/60 px-2 pb-5">
   <%= image_tag("log/log_logo.svg", class: "h-[4.2rem] w-auto", alt: "") %>
   <h1 class="text-3xl uppercase"><%= t(".title") %></h1>

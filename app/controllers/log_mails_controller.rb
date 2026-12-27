@@ -14,11 +14,18 @@ class LogMailsController < ApplicationController
     @jails = @log_mail.jail_summaries.by_name
   end
 
-  # Starts the mailbox download now instead of waiting for the recurring job.
+  # Starts the mailbox download now instead of waiting for the recurring job;
+  # the page then follows it through fetch_status and reloads the list when it is over.
   def fetch
     authorize LogMail
-    LogMailFetchJob.perform_later
-    redirect_to log_mails_path, notice: t(".started"), status: :see_other
+    flash[:fetch_job_id] = LogMailFetchJob.perform_later.job_id
+    redirect_to log_mails_path, status: :see_other
+  end
+
+  def fetch_status
+    authorize LogMail
+    status = LogMailFetchJob.status(params.expect(:job_id))
+    render json: { status: status, message: t(".#{status}") }
   end
 
   def destroy

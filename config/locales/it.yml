@@ -67,8 +67,11 @@ it:
       unbanned: IP sbannati
       top_ip: IP più insistente
       top_ip_value: "%{ip} (%{count} tentativi)"
-    fetch:
-      started: Scarico dei log avviato. Aggiorna la pagina tra qualche istante per vedere i nuovi log.
+    fetch_status:
+      running: Scarico dei log in corso…
+      done: "Scarico completato: elenco aggiornato."
+      failed: Scarico dei log non riuscito. Riprova più tardi.
+      unknown: Impossibile sapere se lo scarico è finito. Aggiorna la pagina tra qualche istante.
     destroy:
       destroyed: Log eliminato.
   fail2ban:
