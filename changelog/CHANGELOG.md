@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-27 — Margini laterali della pagina
+
+- `app/views/layouts/application.html.erb`: contenuto centrato, al 90% della finestra e largo al massimo 100rem (1760px),
+  perché a tutta larghezza si leggeva male. La navbar resta a tutta larghezza.
+
 ## 2026-12-27 — "Scarica log" aggiorna l'elenco da solo
 
 Motivo: dopo lo scarico bisognava ricaricare la pagina a mano per vedere i nuovi log.
