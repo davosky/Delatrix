@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-27 — Testo più grande nella ricerca dei log
+
+- `app/views/log_mails/index.html.erb`: etichette, campi e pulsanti della ricerca hanno la stessa dimensione
+  dell'elenco dei log (`text-ui`), per renderli più leggibili.
+
 ## 2026-12-27 — Aggiornamento di sicurezza della gem crass
 
 - `Gemfile.lock`: `crass` da 1.0.9 a 1.0.10, per l'advisory GHSA-r354-rvfx-wqvc segnalato da `bundler-audit`

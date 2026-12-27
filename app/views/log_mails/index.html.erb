@@ -9,21 +9,21 @@
 <%= search_form_for @q, html: { class: "my-6 flex flex-wrap items-end gap-3 px-2", role: "search",
                                  data: { turbo_frame: "log_mails_table", turbo_action: "advance" } } do |f| %>
   <label class="flex flex-col gap-1">
-    <span class="text-sm opacity-70"><%= LogMail.human_attribute_name(:log_date) %></span>
-    <%= f.date_field :log_date_eq, class: "input input-sm border-secondary bg-base-100" %>
+    <span class="text-ui leading-tight opacity-70"><%= LogMail.human_attribute_name(:log_date) %></span>
+    <%= f.date_field :log_date_eq, class: "input w-[8em] text-ui border-secondary bg-base-100" %>
   </label>
   <label class="flex flex-col gap-1">
-    <span class="text-sm opacity-70"><%= LogMail.human_attribute_name(:server_fqdn) %></span>
-    <%= f.search_field :server_fqdn_cont, class: "input input-sm border-secondary bg-base-100", placeholder: "server.example.net" %>
+    <span class="text-ui leading-tight opacity-70"><%= LogMail.human_attribute_name(:server_fqdn) %></span>
+    <%= f.search_field :server_fqdn_cont, class: "input w-[11em] text-ui border-secondary bg-base-100", placeholder: "server.example.net" %>
   </label>
   <label class="flex flex-col gap-1">
-    <span class="text-sm opacity-70"><%= LogMail.human_attribute_name(:server_ip) %></span>
-    <%= f.search_field :server_ip_cont, class: "input input-sm border-secondary bg-base-100", placeholder: "88.41.156.158" %>
+    <span class="text-ui leading-tight opacity-70"><%= LogMail.human_attribute_name(:server_ip) %></span>
+    <%= f.search_field :server_ip_cont, class: "input w-[8em] text-ui border-secondary bg-base-100", placeholder: "88.41.156.158" %>
   </label>
-  <button type="submit" class="btn btn-sm btn-outline btn-primary font-normal">
+  <button type="submit" class="btn btn-outline btn-primary text-ui! font-normal">
     <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> <%= t(".search") %>
   </button>
-  <%= link_to t(".reset"), log_mails_path, class: "btn btn-sm btn-ghost font-normal",
+  <%= link_to t(".reset"), log_mails_path, class: "btn btn-ghost text-ui! font-normal",
         data: { turbo_frame: "log_mails_table", turbo_action: "advance" } %>
 <% end %>
 <div class="grid gap-4 xl:grid-cols-2">
