@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-27 — Aggiornamento di puma, tailwindcss-rails e debug
+
+- `Gemfile.lock`: `puma` da 8.2.0 a 8.2.1 (due correzioni di sicurezza nella lettura delle richieste),
+  `tailwindcss-rails` da 4.7.0 a 4.7.1, `debug` da 1.11.2 a 1.13.3.
+  Motivo: aggiornamenti proposti da Dependabot, applicati qui senza le altre gem che le pull request portavano con sé.
+
 ## 2026-12-27 — Margini laterali della pagina
 
 - `app/views/layouts/application.html.erb`: contenuto centrato, al 90% della finestra e largo al massimo 100rem (1760px),
