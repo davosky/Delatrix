@@ -19,14 +19,13 @@ it:
         role: Ruolo
         password: Password
         password_confirmation: Conferma password
-        remember_me: Ricordami
         failed_attempts: Tentativi falliti
         locked_at: Bloccato il
       log_mail:
-        log_code: Codice log
-        server_fqdn: Server (FQDN)
-        server_ip: Indirizzo IP
-        log_date: Data del log
+        log_code: Codice
+        server_fqdn: Server - FQDN
+        server_ip: Server - IP
+        log_date: Data
         content: Contenuto
         message_id: Message-ID
       user/role:
@@ -39,6 +38,7 @@ it:
     admin: Amministrazione
     sign_out: Esci
     log_mails: Log
+    menu: Menu
   log_mails:
     unknown_ip: sconosciuto
     index:
@@ -96,7 +96,7 @@ it:
   welcome:
     index:
       title: Benvenuto
-      greeting: Benvenuto, %{name}
       intro: >-
-        Delatrix raccoglie i report inviati dai server via posta elettronica,
-        li traduce in un linguaggio semplice e li ordina per categoria e nel tempo.
+        Delatrix raccoglie i report inviati dai server,
+        li traduce in linguaggio semplice e li ordina nel tempo e per categoria.
+        In questo modo puoi tenere sotto controllo la situazione.

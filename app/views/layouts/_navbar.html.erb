@@ -1,23 +1,29 @@
-<nav class="navbar bg-base-100 shadow-sm px-5">
-  <div class="flex flex-1 items-center gap-2">
-    <%= link_to root_path, class: "btn btn-ghost text-xl text-primary" do %>
-      <%= image_tag("navbar/navbar-logo.svg", class: "img-fluid", alt: t("logo_alt")) %>
+<nav class="flex h-[4.35rem] items-center justify-between gap-4 border-b-2 border-base-content/60 px-4 text-ui">
+  <div class="flex items-center gap-6 md:gap-16">
+    <%= link_to root_path, class: "shrink-0" do %>
+      <%= image_tag("navbar/navbar-logo.svg", class: "h-[2.8rem] w-auto", alt: t("logo_alt")) %>
     <% end %>
-    <%= link_to log_mails_path, class: "btn btn-ghost btn-sm" do %>
-      <i class="fa-solid fa-file-lines" aria-hidden="true"></i> <%= t("navbar.log_mails") %>
+    <%= link_to log_mails_path, class: "flex items-center gap-2 uppercase hover:text-primary" do %>
+      <i class="fa-regular fa-file-lines text-[0.75em] text-primary" aria-hidden="true"></i> <%= t("navbar.log_mails") %>
     <% end %>
   </div>
-  <div class="flex flex-none items-center gap-2">
-    <% if policy(User).index? %>
-      <%= link_to admin_root_path, class: "btn btn-ghost btn-sm" do %>
-        <i class="fa-solid fa-user-shield" aria-hidden="true"></i> <%= t("navbar.admin") %>
-      <% end %>
-    <% end %>
-    <span class="text-sm opacity-70">
-      <i class="fa-solid fa-circle-user" aria-hidden="true"></i> <%= current_user.full_name %>
+  <div class="flex items-center gap-6 md:gap-14">
+    <span class="hidden items-center gap-2 sm:flex">
+      <i class="fa-solid fa-user-secret text-[0.75em] text-primary" aria-hidden="true"></i> <%= current_user.full_name %>
     </span>
-    <%= button_to destroy_user_session_path, method: :delete, class: "btn btn-ghost btn-sm" do %>
-      <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> <%= t("navbar.sign_out") %>
-    <% end %>
+    <button type="button" popovertarget="navbar_menu" aria-label="<%= t("navbar.menu") %>" class="cursor-pointer hover:text-primary">
+      <i class="fa-solid fa-bars" aria-hidden="true"></i>
+    </button>
   </div>
 </nav>
+<%# Native popover: the browser handles opening, Esc and clicks outside. %>
+<div id="navbar_menu" popover class="fixed top-[5.3rem] right-4 left-auto m-0 min-w-[19.5rem] rounded-box border border-secondary bg-base-100 px-9 py-6 text-ui text-base-content uppercase">
+  <% if policy(User).index? %>
+    <%= link_to admin_root_path, class: "flex items-center gap-3 border-b-2 border-base-content/60 px-6 py-6 hover:text-primary" do %>
+      <i class="fa-solid fa-user-shield text-[0.75em] text-primary" aria-hidden="true"></i> <%= t("navbar.admin") %>
+    <% end %>
+  <% end %>
+  <%= button_to destroy_user_session_path, method: :delete, class: "flex w-full cursor-pointer items-center gap-3 px-6 pt-2 uppercase hover:text-primary" do %>
+    <i class="fa-solid fa-right-from-bracket text-[0.75em] text-error" aria-hidden="true"></i> <%= t("navbar.sign_out") %>
+  <% end %>
+</div>

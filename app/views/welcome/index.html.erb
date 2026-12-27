@@ -1,10 +1,8 @@
 <% content_for :title, t(".title") %>
-<section class="card bg-base-100 shadow-sm">
-  <h1 class="card-title text-2xl m-8">
-    <%= image_tag("main/main-logo.svg", class: "img-fluid", alt: t("logo_alt")) %>
+<%# navbar (4.35rem) + main's py-9 (4.5rem): center in the remaining viewport %>
+<section class="flex min-h-[calc(100vh-8.85rem)] flex-col items-center justify-center gap-24">
+  <h1 class="w-full max-w-[47rem]">
+    <%= image_tag("main/main-logo.svg", class: "w-full", alt: t("logo_alt")) %>
   </h1>
-  <div class="card-body m-8">
-    <h1 class="card-title text-3xl"><%= t(".greeting", name: current_user.first_name) %></h1>
-    <p class="max-w-2xl opacity-70"><%= t(".intro") %></p>
-  </div>
+  <p class="max-w-[15em] text-[clamp(1.25rem,2.15vw,2.12rem)] leading-tight"><%= t(".intro") %></p>
 </section>

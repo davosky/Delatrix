@@ -1,26 +1,30 @@
 <% content_for :title, t(".sign_in") %>
-<%# main has py-12 (6rem): fill the remaining viewport and center the card %>
-<div class="flex min-h-[calc(100vh-6rem)] items-center justify-center">
-  <div class="card w-full max-w-sm bg-base-100 shadow-xl">
-    <div class="card-body">
-      <h1 class="card-title text-2xl">
-        <%= image_tag("login/login-logo.svg", class: "img-fluid", alt: t("logo_alt")) %>
-      </h1>
-      <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "space-y-4" }) do |f| %>
-        <fieldset class="fieldset">
-          <%= f.label :username, class: "fieldset-legend" %>
-          <%= f.text_field :username, autofocus: true, autocomplete: "username", required: true, class: "input w-full" %>
-          <%= f.label :password, class: "fieldset-legend" %>
-          <%= f.password_field :password, autocomplete: "current-password", required: true, class: "input w-full" %>
-          <% if devise_mapping.rememberable? %>
-            <label class="label mt-2">
-              <%= f.check_box :remember_me, class: "checkbox checkbox-sm" %>
-              <%= User.human_attribute_name(:remember_me) %>
-            </label>
-          <% end %>
-        </fieldset>
-        <%= f.submit t(".sign_in"), class: "btn btn-primary w-full" %>
+<%# main has py-9 (4.5rem): fill the remaining viewport and center the box %>
+<div class="flex min-h-[calc(100vh-4.5rem)] items-center justify-center">
+  <section class="w-full max-w-[29rem] rounded-box border-3 border-secondary bg-base-100 px-9 pt-6 pb-10 shadow-xl">
+    <h1 class="mb-20 px-5">
+      <%= image_tag("login/login-logo.svg", class: "w-full", alt: t("logo_alt")) %>
+    </h1>
+    <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+      <% field = "flex h-[2.6rem] overflow-hidden rounded-field border border-secondary focus-within:outline-2 focus-within:outline-primary" %>
+      <% icon = "flex w-[4.4rem] shrink-0 items-center justify-center bg-primary text-2xl text-primary-content" %>
+      <div class="<%= field %> mb-4">
+        <%= f.label :username, class: icon do %>
+          <i class="fa-solid fa-user-secret" aria-hidden="true"></i>
+          <span class="sr-only"><%= User.human_attribute_name(:username) %></span>
+        <% end %>
+        <%= f.text_field :username, autofocus: true, autocomplete: "username", required: true, class: "w-full px-3 outline-none" %>
+      </div>
+      <div class="<%= field %> mb-14">
+        <%= f.label :password, class: icon do %>
+          <i class="fa-solid fa-key" aria-hidden="true"></i>
+          <span class="sr-only"><%= User.human_attribute_name(:password) %></span>
+        <% end %>
+        <%= f.password_field :password, autocomplete: "current-password", required: true, class: "w-full px-3 outline-none" %>
+      </div>
+      <%= f.button type: :submit, class: "btn btn-primary h-[2.6rem] w-full gap-3 text-3xl! font-normal" do %>
+        <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i> <%= t(".sign_in") %>
       <% end %>
-    </div>
-  </div>
+    <% end %>
+  </section>
 </div>

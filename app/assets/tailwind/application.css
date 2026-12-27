@@ -5,6 +5,28 @@
   themes: dark --default;
 }
 
+/* Delatrix palette over daisyUI's dark theme: unlayered, so it wins.
+   base-200 is the page background, base-100 the lighter panels, secondary the borders. */
+[data-theme="dark"] {
+  --color-base-100: #303030;
+  --color-base-200: #282828;
+  --color-base-content: #e6e6e6;
+  --color-primary: #008fba;
+  --color-primary-content: #ffffff;
+  --color-secondary: #959595;
+  --color-secondary-content: #282828;
+  --color-info: #b800ba;
+  --color-info-content: #ffffff;
+  --color-warning: #baab00;
+  --color-warning-content: #282828;
+  --color-success: #39ba00;
+  --color-success-content: #282828;
+  --color-error: #ba0000;
+  --color-error-content: #ffffff;
+  --radius-box: 0.3rem;
+  --radius-field: 0.3rem;
+  --depth: 0;
+}
 
 /* Barlow Condensed, self-hosted (app/assets/fonts, SIL OFL 1.1, latin subset): no external font CDN. */
 @font-face {
@@ -38,6 +60,8 @@
 
 @theme {
   --font-sans: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
+  /* Navbar and log list: 29px on the 1720px wide mockups, shrinking with the window. */
+  --text-ui: clamp(1.1rem, 1.7vw, 1.667rem);
 }
 
 
@@ -46,7 +70,7 @@ html {
   font-size: 110%;
 }
 
-/* Text, buttons, cards and headings +26.5% (+15%, then +10%); small labels (text-sm) keep their size.
+/* Text, buttons and headings +26.5% (+15%, then +10%); small labels (text-sm) keep their size.
    Unlayered rules win over daisyUI's layered ones. Change --text-scale to resize them all. */
 :root {
   --text-scale: 1.265;
@@ -56,16 +80,8 @@ body {
   font-size: calc(1rem * var(--text-scale));
 }
 
-.table {
-  font-size: calc(0.875rem * var(--text-scale));
-}
-
 .btn {
   font-size: calc(var(--fontsize, 0.875rem) * var(--text-scale));
-}
-
-.card-body {
-  font-size: calc(var(--card-fs, 0.875rem) * var(--text-scale));
 }
 
 /* Headings get their size from text-* utilities, which read these theme variables: scale them here. */
@@ -75,5 +91,4 @@ body {
   --text-2xl: calc(1.5rem * var(--text-scale));
   --text-3xl: calc(1.875rem * var(--text-scale));
   --text-4xl: calc(2.25rem * var(--text-scale));
-  --cardtitle-fs: calc(1.125rem * var(--text-scale));
 }

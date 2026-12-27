@@ -53,24 +53,21 @@ RSpec.describe "LogMails" do
       end
     end
 
-    it "prepara sotto ogni record un Turbo Frame per il dettaglio" do
+    it "prepara accanto all'elenco il pannello per il dettaglio" do
       get log_mails_path
-      frame = "detail_log_mail_#{log_mail.id}"
-      expect(response.body).to include('id="log_mails_table"', %(<turbo-frame id="#{frame}">),
-                                       %(data-turbo-frame="#{frame}"))
+      expect(response.body).to include('id="log_mails_table"', 'id="log_mail_detail"',
+                                       'data-turbo-frame="log_mail_detail"')
     end
 
-    it "restituisce il dettaglio dentro il frame del record" do
-      frame = "detail_log_mail_#{log_mail.id}"
-      get log_mail_path(log_mail), headers: { "Turbo-Frame" => frame }
-      expect(response.body).to include(%(<turbo-frame id="#{frame}">), "Ban 203.0.113.5")
+    it "restituisce il dettaglio dentro il pannello" do
+      get log_mail_path(log_mail), headers: { "Turbo-Frame" => "log_mail_detail" }
+      expect(response.body).to include('id="log_mail_detail"', "Ban 203.0.113.5")
     end
 
-    it "mostra il riassunto per jail nel frame del record" do
-      frame = "detail_log_mail_#{log_mail.id}"
+    it "mostra il riassunto per jail nel pannello" do
       create(:jail_summary, log_mail: log_mail, name: "sshd", top_ip: "203.0.113.99")
-      get summary_log_mail_path(log_mail), headers: { "Turbo-Frame" => frame }
-      expect(response.body).to include(%(<turbo-frame id="#{frame}">), I18n.t("fail2ban.jails.sshd"), "203.0.113.99")
+      get summary_log_mail_path(log_mail), headers: { "Turbo-Frame" => "log_mail_detail" }
+      expect(response.body).to include('id="log_mail_detail"', I18n.t("fail2ban.jails.sshd"), "203.0.113.99")
     end
 
     it "mette il bottone Riassunto in ogni riga" do

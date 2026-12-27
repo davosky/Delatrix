@@ -26,7 +26,7 @@
 
   <body class="min-h-screen bg-base-200 text-base-content">
     <%= render "layouts/navbar" if user_signed_in? %>
-    <main class="container mx-auto px-5 py-12">
+    <main class="px-4 py-9 md:px-7">
       <%= render "layouts/flash" unless devise_controller? %>
       <%= yield %>
     </main>

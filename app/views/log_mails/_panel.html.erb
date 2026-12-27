@@ -1,0 +1,11 @@
+<%# The side panel next to the list: index renders it empty, show and summary fill it. %>
+<%= turbo_frame_tag "log_mail_detail", class: "block min-w-0 self-start xl:sticky xl:top-4", autoscroll: true, data: { autoscroll_block: "nearest" } do %>
+  <section class="min-h-[21rem] rounded-box bg-base-100 px-2 pt-1 pb-6">
+    <header class="flex items-center gap-3 border-b-2 border-base-content/60 px-2 pb-1 text-ui">
+      <i class="fa-regular fa-file-lines text-[0.75em]" aria-hidden="true"></i>
+      <h2 class="uppercase"><%= title %></h2>
+      <%= yield :panel_actions %>
+    </header>
+    <div class="px-2 pt-3 md:px-4"><%= yield %></div>
+  </section>
+<% end %>

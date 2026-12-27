@@ -1,53 +1,47 @@
 <% content_for :title, t(".title", code: @log_mail.log_code) %>
-<%= turbo_frame_tag dom_id(@log_mail, :detail) do %>
-  <section class="card bg-base-100 shadow-sm">
-    <div class="card-body">
-      <div class="card-actions justify-between">
-        <%= link_to log_mails_path, class: "btn btn-sm btn-outline btn-info", data: { turbo_frame: "_top" } do %>
-          <i class="fa-solid fa-xmark" aria-hidden="true"></i> <%= t("log_mails.show.back") %>
-        <% end %>
-        <%= link_to @log_mail, class: "btn btn-outline btn-sm" do %>
-          <i class="fa-solid fa-file-lines" aria-hidden="true"></i> <%= t(".full_log") %>
-        <% end %>
-      </div>
-      <hr class="m-3"/>
-      <h1 class="card-title text-2xl"><%= t(".title", code: @log_mail.log_code) %></h1>
-      <% if @jails.empty? %>
-        <p class="opacity-70"><%= t(".empty") %></p>
-      <% else %>
-        <% if (busiest = @log_mail.busiest_jail) %>
-          <div role="alert" class="alert text-warning text-xl">
-            <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
-            <span><%= t(".busiest", jail: busiest.name, count: busiest.attempts)%></span>
-          </div>
-        <% end %>
-        <div class="overflow-x-auto">
-          <table class="table table-zebra">
-            <thead>
-              <tr class="text-info">
-                <th><%= t(".jail") %></th>
-                <th><%= t(".attack_type") %></th>
-                <th class="text-right"><%= t(".attempts") %></th>
-                <th class="text-right"><%= t(".banned") %></th>
-                <th class="text-right"><%= t(".unbanned") %></th>
-                <th><%= t(".top_ip") %></th>
-              </tr>
-            </thead>
-            <tbody>
-              <% @jails.each do |jail| %>
-                <tr>
-                  <td class="font-semibold"><%= jail.name %></td>
-                  <td><%= t(jail.name, scope: "fail2ban.jails", default: t("fail2ban.unknown_jail")) %></td>
-                  <td class="text-right"><%= jail.attempts %></td>
-                  <td class="text-right"><%= jail.banned %></td>
-                  <td class="text-right"><%= jail.unbanned %></td>
-                  <td><%= jail.top_ip ? t(".top_ip_value", ip: jail.top_ip, count: jail.top_ip_attempts) : "—" %></td>
-                </tr>
-              <% end %>
-            </tbody>
-          </table>
-        </div>
-      <% end %>
+<% content_for :panel_actions do %>
+  <div class="ml-auto flex items-center gap-2">
+    <%= link_to t(".full_log"), @log_mail, class: "btn btn-sm btn-ghost font-normal" %>
+    <%= link_to log_mails_path, class: "btn btn-sm btn-ghost", aria: { label: t("log_mails.show.back") }, data: { turbo_frame: "_top" } do %>
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    <% end %>
+  </div>
+<% end %>
+<%= render layout: "log_mails/panel", locals: { title: t("log_mails.index.summary") } do %>
+  <%# Full translation keys: inside the panel block a leading dot would resolve to the panel partial. %>
+  <%= render "log_mails/heading", log_mail: @log_mail %>
+  <% if @jails.empty? %>
+    <p class="opacity-70"><%= t("log_mails.summary.empty") %></p>
+  <% else %>
+    <% if (busiest = @log_mail.busiest_jail) %>
+      <p class="mb-6 text-ui text-warning"><%= t("log_mails.summary.busiest", jail: busiest.name, count: busiest.attempts) %></p>
+    <% end %>
+    <%# The table text follows the panel width (cqi), up to the size of the log list. %>
+    <div class="@container overflow-x-auto">
+      <table class="table border-collapse text-[clamp(0.9rem,2.9cqi,var(--text-ui))] leading-tight [&_:is(td,th)]:px-2 [&_:is(td,th)]:py-1.5">
+        <thead class="bg-base-200 text-[length:inherit] text-base-content">
+          <tr class="border-b-2 border-base-content/60!">
+            <th><%= t("log_mails.summary.jail") %></th>
+            <th><%= t("log_mails.summary.attack_type") %></th>
+            <th><%= t("log_mails.summary.attempts") %></th>
+            <th><%= t("log_mails.summary.banned") %></th>
+            <th><%= t("log_mails.summary.unbanned") %></th>
+            <th><%= t("log_mails.summary.top_ip") %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @jails.each do |jail| %>
+            <tr class="border-0! even:bg-base-200">
+              <td><%= jail.name %></td>
+              <td><%= t(jail.name, scope: "fail2ban.jails", default: t("fail2ban.unknown_jail")) %></td>
+              <td><%= jail.attempts %></td>
+              <td><%= jail.banned %></td>
+              <td><%= jail.unbanned %></td>
+              <td><%= jail.top_ip ? t("log_mails.summary.top_ip_value", ip: jail.top_ip, count: jail.top_ip_attempts) : "—" %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
     </div>
-  </section>
+  <% end %>
 <% end %>

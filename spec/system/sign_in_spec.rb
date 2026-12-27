@@ -9,7 +9,7 @@ RSpec.describe "Accesso" do
       fill_in "Nome utente", with: "Mario"
       fill_in "Password", with: "pAssword1234567"
       click_on "Accedi"
-      expect(page).to have_content("Benvenuto, Mario")
+      expect(page).to have_content(user.full_name)
     end
   end
 
@@ -19,7 +19,7 @@ RSpec.describe "Accesso" do
       fill_in "Nome utente", with: "mario"
       fill_in "Password", with: "sbagliata123456"
       click_on "Accedi"
-      expect(page).to have_no_content("Benvenuto")
+      expect(page).to have_no_content(user.full_name)
     end
   end
 end

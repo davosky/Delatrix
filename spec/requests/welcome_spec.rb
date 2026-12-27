@@ -5,14 +5,22 @@ RSpec.describe "Welcome" do
 
   before { sign_in user }
 
-  it "saluta l'utente per nome" do
+  it "mostra la presentazione e il nome dell'utente" do
     get root_path
-    expect(response.body).to include("Benvenuto, Mario")
+    expect(response.body).to include(I18n.t("welcome.index.intro"), user.full_name)
   end
 
   it "mostra la barra di navigazione con il pulsante per uscire" do
     get root_path
     expect(response.body).to include(destroy_user_session_path, I18n.t("navbar.sign_out"))
+  end
+
+  it "mostra Amministrazione nel menu solo agli amministratori" do
+    get root_path
+    expect(response.body).not_to include(I18n.t("navbar.admin"))
+    sign_in create(:user, :admin)
+    get root_path
+    expect(response.body).to include(admin_root_path, I18n.t("navbar.admin"))
   end
 
   it "usa il tema scuro e la lingua italiana" do

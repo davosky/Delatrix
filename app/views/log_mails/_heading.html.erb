@@ -1,0 +1,7 @@
+<p class="mb-5 flex flex-wrap gap-x-5 text-ui text-info">
+  <span class="lowercase"><%= t("log_mails.show.title", code: log_mail.log_code) %></span>
+  <span aria-hidden="true">-</span>
+  <span><%= log_mail.server_fqdn %></span>
+  <span aria-hidden="true">-</span>
+  <span><%= log_mail.server_ip || t("log_mails.unknown_ip") %></span>
+</p>

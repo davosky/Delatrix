@@ -1,29 +1,18 @@
 <% content_for :title, t(".title", code: @log_mail.log_code) %>
-<%= turbo_frame_tag dom_id(@log_mail, :detail) do %>
-  <section class="card bg-base-100 shadow-sm">
-    <div class="card-body">
-      <div class="card-actions justify-between">
-        <%= link_to log_mails_path, class: "btn btn-sm btn-info", data: { turbo_frame: "_top" } do %>
-          <i class="fa-solid fa-xmark" aria-hidden="true"></i> <%= t(".back") %>
-        <% end %>
-        <% if policy(@log_mail).destroy? %>
-          <%= button_to @log_mail, method: :delete, class: "btn btn-sm btn-error",
-                form: { data: { turbo_confirm: t(".confirm_destroy"), turbo_frame: "_top" } } do %>
-            <i class="fa-solid fa-trash" aria-hidden="true"></i> <%= t(".destroy") %>
-          <% end %>
-        <% end %>
-      </div>
-      <hr class="m-3"/>
-      <h1 class="card-title text-2xl"><%= t(".title", code: @log_mail.log_code) %></h1>
-      <dl class="grid grid-cols-[max-content_1fr] gap-x-6 gap-y-1">
-        <dt class="opacity-70"><%= LogMail.human_attribute_name(:log_date) %></dt>
-        <dd><%= l(@log_mail.log_date) %></dd>
-        <dt class="opacity-70"><%= LogMail.human_attribute_name(:server_fqdn) %></dt>
-        <dd><%= @log_mail.server_fqdn %></dd>
-        <dt class="opacity-70"><%= LogMail.human_attribute_name(:server_ip) %></dt>
-        <dd><%= @log_mail.server_ip || t("log_mails.unknown_ip") %></dd>
-      </dl>
-      <pre class="bg-base-200 rounded-box p-4 max-h-[70vh] overflow-auto text-sm"><%= @log_mail.content %></pre>
-    </div>
-  </section>
+<% content_for :panel_actions do %>
+  <div class="ml-auto flex items-center gap-2">
+    <% if policy(@log_mail).destroy? %>
+      <%= button_to @log_mail, method: :delete, class: "btn btn-sm btn-error font-normal",
+            form: { data: { turbo_confirm: t(".confirm_destroy"), turbo_frame: "_top" } } do %>
+        <i class="fa-solid fa-trash" aria-hidden="true"></i> <%= t(".destroy") %>
+      <% end %>
+    <% end %>
+    <%= link_to log_mails_path, class: "btn btn-sm btn-ghost", aria: { label: t(".back") }, data: { turbo_frame: "_top" } do %>
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    <% end %>
+  </div>
+<% end %>
+<%= render layout: "log_mails/panel", locals: { title: LogMail.model_name.human } do %>
+  <%= render "log_mails/heading", log_mail: @log_mail %>
+  <pre class="max-h-[70vh] overflow-auto rounded-box bg-base-200 p-4 text-sm"><%= @log_mail.content %></pre>
 <% end %>

@@ -64,7 +64,7 @@ RSpec.describe LogMailFetcher do
       allow(Rails.logger).to receive(:warn)
       described_class.call
       expect(imap).not_to have_received(:uid_move).with(2, any_args)
-      expect(Rails.logger).to have_received(:warn).with(/UID 2 skipped: .*Codice log/)
+      expect(Rails.logger).to have_received(:warn).with(/UID 2 skipped: .*Codice/)
     end
   end
 

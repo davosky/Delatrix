@@ -1,5 +1,38 @@
 # CHANGELOG
 
+## 2026-12-27 — Aggiornamento di sicurezza della gem crass
+
+- `Gemfile.lock`: `crass` da 1.0.9 a 1.0.10, per l'advisory GHSA-r354-rvfx-wqvc segnalato da `bundler-audit`
+  (aggiramento del sanitizer CSS).
+
+## 2026-12-27 — Nuovo tema del frontend
+
+Motivo: adeguare l'interfaccia ai mockup di `requests/frontend.md`.
+
+### Aggiunto
+- `app/javascript/controllers/selected_row_controller.js`: evidenzia nell'elenco la riga del log aperto nel pannello.
+- `app/views/log_mails/_panel.html.erb` e `_heading.html.erb`: pannello laterale e riga con codice, FQDN e IP,
+  comuni a riassunto e log completo.
+- Navbar: menu ☰ con Amministrazione (solo per chi è autorizzato) ed Esci. Usa l'attributo nativo `popover`, senza JavaScript.
+
+### Modificato
+- `app/assets/tailwind/application.css`: palette Delatrix sopra il tema scuro di daisyUI; nuova dimensione `--text-ui`
+  per navbar ed elenco dei log, che si riduce con la larghezza della finestra. Tolte le regole `.table` e `.card-body`, non più usate.
+- Loghi di login, home e navbar sostituiti con il nuovo logo (nella navbar senza firma); icona dei log ricolorata.
+- Login: campi con icona; le etichette restano per gli screen reader.
+- Home: solo logo e testo di presentazione, senza il saluto.
+- Log ricevuti: elenco a sinistra e pannello a destra (sotto l'elenco sugli schermi stretti). Riassunto e log completo
+  si aprono nel pannello (Turbo Frame `log_mail_detail`) e non più sotto la riga. Filtri e "Scarica log" restano.
+- Riassunto: testo ingrandito. Riga del log e jail più attaccata hanno la dimensione dell'elenco (`text-ui`); la tabella
+  cresce con la larghezza del pannello (`cqi`), fino alla stessa dimensione, per far stare le sei colonne.
+- `config/locales/it.yml`: etichette Codice, Data, Server - FQDN, Server - IP e nuovo testo della home.
+
+### Rimosso
+- Login: casella "Ricordami". Il modulo `:rememberable` di Devise e la sua colonna restano, non usati dal form.
+
+### Test
+- Spec aggiornati per pannello, home e login; nuovo spec sulla voce Amministrazione visibile solo agli amministratori.
+
 ## 2026-12-14 — Font Barlow Condensed per tutta l'applicazione
 
 ### Aggiunto
