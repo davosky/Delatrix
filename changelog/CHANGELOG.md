@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-27 — Aggiornamento di sicurezza di bootsnap, rdoc e simplecov
+
+- `Gemfile.lock`: `bootsnap` da 1.27.0 a 1.27.1, `rdoc` da 8.1.0 a 8.2.0, `simplecov` da 1.3.2 a 1.4.0.
+  Motivo: vulnerabilità segnalate da `bundler-audit`, che facevano fallire il job `scan_ruby` della CI.
+
 ## 2026-12-27 — Testo più grande nella ricerca dei log
 
 - `app/views/log_mails/index.html.erb`: etichette, campi e pulsanti della ricerca hanno la stessa dimensione
