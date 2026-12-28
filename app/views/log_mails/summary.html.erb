@@ -34,9 +34,9 @@
             <tr class="border-0! even:bg-base-200">
               <td><%= jail.name %></td>
               <td><%= t(jail.name, scope: "fail2ban.jails", default: t("fail2ban.unknown_jail")) %></td>
-              <td><%= jail.attempts %></td>
-              <td><%= jail.banned %></td>
-              <td><%= jail.unbanned %></td>
+              <td class="<%= attempts_number(jail)%>"><%= jail.attempts %></td>
+              <td class="<%= banned_number(jail)%>"><%= jail.banned %></td>
+              <td class="text-center"><%= jail.unbanned %></td>
               <td><%= jail.top_ip ? t("log_mails.summary.top_ip_value", ip: jail.top_ip, count: jail.top_ip_attempts) : "—" %></td>
             </tr>
           <% end %>

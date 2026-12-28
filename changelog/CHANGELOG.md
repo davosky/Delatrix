@@ -1,5 +1,19 @@
 # CHANGELOG
 
+## 2026-12-28 — Ritocchi all'interfaccia e colori nel riassunto
+
+- `app/helpers/log_mail_helper.rb` (nuovo), usato in `summary.html.erb`: tentativi e IP bloccati centrati e colorati per
+  gravità. Tentativi: giallo oltre 100, rosso oltre 500. IP bloccati: giallo oltre 50, rosso oltre 100.
+  Motivo: vedere subito quali servizi sono più attaccati.
+  Il rosso dei numeri è `error-light` (`#ff0707`), più chiaro del 15% di `error`, per leggerlo meglio sul grigio;
+  pulsante Elimina e avvisi restano con `error`, perché hanno il testo bianco.
+- `app/assets/tailwind/application.css`: tolto l'ingrandimento generale dei testi e ridotta la dimensione `text-ui`.
+- Stesso file: giallo `warning` più vivo del 18%, da `#baab00` a `#e8d500`, per farlo risaltare sul grigio.
+- `app/views/layouts/application.html.erb`: contenuto più largo, al 93% della finestra e al massimo 130rem.
+- `app/views/log_mails/index.html.erb`: "Scarica log" più grande, pieno e in maiuscolo; il pulsante per azzerare
+  la ricerca ha bordo e icona.
+- Test: `spec/helpers/log_mail_helper_spec.rb` controlla i colori ai valori di soglia.
+
 ## 2026-12-27 — Aggiornamento di puma, tailwindcss-rails e debug
 
 - `Gemfile.lock`: `puma` da 8.2.0 a 8.2.1 (due correzioni di sicurezza nella lettura delle richieste),

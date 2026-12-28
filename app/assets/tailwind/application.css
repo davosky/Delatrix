@@ -17,7 +17,7 @@
   --color-secondary-content: #282828;
   --color-info: #b800ba;
   --color-info-content: #ffffff;
-  --color-warning: #baab00;
+  --color-warning: #e8d500;
   --color-warning-content: #282828;
   --color-success: #39ba00;
   --color-success-content: #282828;
@@ -61,34 +61,8 @@
 @theme {
   --font-sans: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
   /* Navbar and log list: 29px on the 1720px wide mockups, shrinking with the window. */
-  --text-ui: clamp(1.1rem, 1.7vw, 1.667rem);
+  --text-ui: clamp(1.1rem, 1.3vw, 1.2rem);
+  /* Error red, 15 points lighter (HSL): for text on the grey panels. */
+  --color-error-light: #ff0707;
 }
 
-
-/* Base text size +10%: everything is in rem, so the whole UI scales. */
-html {
-  font-size: 110%;
-}
-
-/* Text, buttons and headings +26.5% (+15%, then +10%); small labels (text-sm) keep their size.
-   Unlayered rules win over daisyUI's layered ones. Change --text-scale to resize them all. */
-:root {
-  --text-scale: 1.265;
-}
-
-body {
-  font-size: calc(1rem * var(--text-scale));
-}
-
-.btn {
-  font-size: calc(var(--fontsize, 0.875rem) * var(--text-scale));
-}
-
-/* Headings get their size from text-* utilities, which read these theme variables: scale them here. */
-:is(h1, h2, h3, h4, h5, h6) {
-  --text-lg: calc(1.125rem * var(--text-scale));
-  --text-xl: calc(1.25rem * var(--text-scale));
-  --text-2xl: calc(1.5rem * var(--text-scale));
-  --text-3xl: calc(1.875rem * var(--text-scale));
-  --text-4xl: calc(2.25rem * var(--text-scale));
-}

@@ -10,7 +10,7 @@
 <header class="flex flex-wrap items-center gap-3 border-b-2 border-base-content/60 px-2 pb-5">
   <%= image_tag("log/log_logo.svg", class: "h-[4.2rem] w-auto", alt: "") %>
   <h1 class="text-3xl uppercase"><%= t(".title") %></h1>
-  <%= button_to fetch_log_mails_path, class: "btn btn-outline btn-primary font-normal", form_class: "ml-auto" do %>
+  <%= button_to fetch_log_mails_path, class: "btn btn-lg btn-primary uppercase", form_class: "ml-auto" do %>
     <i class="fa-solid fa-download" aria-hidden="true"></i> <%= t(".fetch") %>
   <% end %>
 </header>
@@ -31,8 +31,10 @@
   <button type="submit" class="btn btn-outline btn-primary text-ui! font-normal">
     <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> <%= t(".search") %>
   </button>
-  <%= link_to t(".reset"), log_mails_path, class: "btn btn-ghost text-ui! font-normal",
-        data: { turbo_frame: "log_mails_table", turbo_action: "advance" } %>
+  <%= link_to log_mails_path, class: "btn btn-outline btn-secondary text-ui! font-normal",
+        data: { turbo_frame: "log_mails_table", turbo_action: "advance" } do %>
+    <i class="fa-solid fa-arrow-rotate-left" aria-hidden="true"></i> <%= t(".reset") %>
+  <% end %>
 <% end %>
 <hr class="mb-6 border-t-2 border-primary">
 <div class="grid gap-4 xl:grid-cols-2">
