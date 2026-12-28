@@ -29,7 +29,7 @@ RSpec.describe "Consultazione dei log" do
 
   it "apre il riassunto di un log" do
     within(:xpath, "//tr[td[contains(., 'web1.example.test')]]") { click_link I18n.t("log_mails.index.summary") }
-    expect(page).to have_content(I18n.t("fail2ban.jails.sshd")).and have_content("203.0.113.5 (7 tentativi)")
+    expect(page).to have_content(I18n.t("fail2ban.jails.sshd")).and have_content(/203\.0\.113\.5\s+7 tentativi/)
     expect(page).to have_content(I18n.t("log_mails.summary.busiest", jail: "sshd", count: 12))
   end
 

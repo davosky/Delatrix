@@ -34,10 +34,15 @@
             <tr class="border-0! even:bg-base-200">
               <td><%= jail.name %></td>
               <td><%= t(jail.name, scope: "fail2ban.jails", default: t("fail2ban.unknown_jail")) %></td>
-              <td class="<%= attempts_number(jail)%>"><%= jail.attempts %></td>
-              <td class="<%= banned_number(jail)%>"><%= jail.banned %></td>
+              <td class="text-center <%= severity_color(jail.attempts, warning: 100, error: 500) %>"><%= jail.attempts %></td>
+              <td class="text-center <%= severity_color(jail.banned, warning: 50, error: 100) %>"><%= jail.banned %></td>
               <td class="text-center"><%= jail.unbanned %></td>
-              <td><%= jail.top_ip ? t("log_mails.summary.top_ip_value", ip: jail.top_ip, count: jail.top_ip_attempts) : "—" %></td>
+              <td>
+                <%= jail.top_ip || "—" %>
+                <% if jail.top_ip %>
+                  <div class="<%= severity_color(jail.top_ip_attempts, warning: 50, error: 100) %>"><%= t("log_mails.summary.top_ip_attempts", count: jail.top_ip_attempts) %></div>
+                <% end %>
+              </td>
             </tr>
           <% end %>
         </tbody>

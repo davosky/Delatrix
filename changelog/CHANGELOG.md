@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-28 — IP più insistente su due righe
+
+- `app/views/log_mails/summary.html.erb`: nell'ultima colonna l'IP sta sopra e i suoi tentativi sotto, per leggerli meglio.
+  I tentativi sono gialli oltre 50 e rossi oltre 100.
+- `app/helpers/log_mail_helper.rb`: un solo metodo, `severity_color`, per tutti i colori della tabella; le soglie stanno
+  nella vista. Motivo: i metodi per tentativi e IP bloccati avevano la stessa logica.
+- `config/locales/it.yml`: `top_ip_attempts` sostituisce `top_ip_value` e distingue "1 tentativo" da "2 tentativi".
+- Test: colori ai valori di soglia e nuovo testo della colonna.
+
 ## 2026-12-28 — Ritocchi all'interfaccia e colori nel riassunto
 
 - `app/helpers/log_mail_helper.rb` (nuovo), usato in `summary.html.erb`: tentativi e IP bloccati centrati e colorati per
