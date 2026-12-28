@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-28 — Aggiornamento di sicurezza di nokogiri e test sui colori
+
+- `Gemfile.lock`: `nokogiri` da 1.19.7 a 1.20.0. Motivo: tre vulnerabilità segnalate da `bundler-audit`
+  (GHSA-6hw9-9f4r-6qjx, GHSA-gqcm-cgjr-rj43, GHSA-m2m9-x8hc-cr69).
+- `spec/requests/log_mails_spec.rb`: controlla nella pagina i colori ai valori di soglia, che ora stanno nella vista,
+  e il trattino quando manca l'IP più insistente.
+
 ## 2026-12-28 — IP più insistente su due righe
 
 - `app/views/log_mails/summary.html.erb`: nell'ultima colonna l'IP sta sopra e i suoi tentativi sotto, per leggerli meglio.

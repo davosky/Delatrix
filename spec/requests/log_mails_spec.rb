@@ -75,6 +75,24 @@ RSpec.describe "LogMails" do
       expect(response.body).to include('id="log_mail_detail"', I18n.t("fail2ban.jails.sshd"), "203.0.113.99")
     end
 
+    # Attempts, banned IPs and attempts of the top IP: value => expected colours.
+    { [ 100, 50, 50 ] => %w[text-white text-white text-white],
+      [ 500, 100, 100 ] => %w[text-warning text-warning text-warning],
+      [ 501, 101, 101 ] => %w[text-error-light text-error-light text-error-light] }.each do |values, colors|
+      it "colora tentativi, IP bloccati e IP più insistente con i valori #{values.join(', ')}" do
+        create(:jail_summary, log_mail: log_mail, attempts: values[0], banned: values[1], top_ip_attempts: values[2])
+        get summary_log_mail_path(log_mail)
+        cells = response.parsed_body.css("tbody td")
+        expect([ cells[2], cells[3], cells[5].at_css("div") ].map { |node| node[:class].split.last }).to eq(colors)
+      end
+    end
+
+    it "mostra un trattino quando la jail non ha un IP più insistente" do
+      create(:jail_summary, log_mail: log_mail, top_ip: nil, top_ip_attempts: 0)
+      get summary_log_mail_path(log_mail)
+      expect(response.parsed_body.css("tbody td").last.text.strip).to eq("—")
+    end
+
     it "mette il bottone Riassunto in ogni riga" do
       get log_mails_path
       expect(response.body).to include(summary_log_mail_path(log_mail), I18n.t("log_mails.index.summary"))
